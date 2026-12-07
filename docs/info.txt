@@ -1,0 +1,62 @@
+https://getbootstrap.com/docs/6.0/examples/cheatsheet/
+
+CSS: layout design:
+*{
+    border: 1px solid red;
+}
+
+JavaScript Map
+----------------------------------------------------------------------------------
+// Map method 1: (will use this method)
+// Map of Rubix-cell(key) -> neighbor-cells by player-movement(values)
+const RubixConfig = new Map([
+  ["E3", {"left": "D7", "right": "C1", "up": "F3", "down": "B3", "clock": "E7", "anti": "E1"}],
+  ["E4", {"left": "D4", "right": "C4", "up": "F4", "down": "B4", "clock": null, "anti": null}],
+  ["E5", {"left": "D1", "right": "C7", "up": "F5", "down": "B5", "clock": "E1", "anti": "E7"}]
+]);
+
+// Map method 2:
+const RubixConfig2 = new Map();
+RubixConfig2.set("E5", 
+    {"left": "D1", "right": "C7", "clock": "E1", "anti": "E7"});
+RubixConfig2.set("E4", 
+    {"left": "D4", "right": "C4", "clock": null, "anti": null});
+----------------------------------------------------------------------------------
+
+Rubix attributes:
+-----------------
+- 6 grids of colors
+- rotating rows and columns
+- 1 rotation is 90°
+- 1 side of the cube (front) will always face the player
+- sides of the cube have names: left, right, front, back, top, bottom
+
+
+Rubix logic:
+------------
+- player can do 1 action at a time, actions are limited to:
+  - rotating 1 of 3 rows horizontally left or right
+  - rotating 1 of 3 columns virtically up or down
+  - rotating the rubix cube by clicking on one of the visual cube-side representations
+
+
+Design
+******
+Must have:
+----------
+- Single visible rubix face, rotation of all rows/cols creates a new valid rubix configuration
+- a solvable rubix-cube from shuffled to solved
+
+Should have
+-----------
+- rotation creates a new visible representation of the rubix cube
+- QOL features: selecting a different face
+- responsive and looks fine on mobile screens
+- moveslist segment
+
+Could have
+----------
+- animation
+- reversing steps
+- tracking steps & displaying hints on the current recommended move
+
