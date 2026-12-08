@@ -53,10 +53,11 @@ Should have
 - QOL features: selecting a different face
 - responsive and looks fine on mobile screens
 - moveslist segment
+- shuffle function
 
 Could have
 ----------
 - animation
 - reversing steps
 - tracking steps & displaying hints on the current recommended move
-
+- user-chosen color-scheme (from a limited set of color-options)
