@@ -1,8 +1,9 @@
 import { Colors } from "./rubixColors.js";
 import { Layers } from "./rubixLayers.js";
+import { Directions } from "./directions.js";
 
 // ["", {"color": , "left": "", "right": "", "up": "", "down": "", "clockwise": "", "antiCW": ""}],
-class RubixCube {
+export class RubixCube {
     /**
      * Map -> Cel-position : Cel-info(color & rotation-neighbors (by user-rotation-direction))
      * note: rubixConfig.A0.left != Layers.BACK.left as Layers location-neighbors are actual layers
@@ -11,65 +12,77 @@ class RubixCube {
     rubixConfig = new Map([
         // TODO: clockwise & anti-clockwise rotations
         // Back Layer
-        ["A0", {"color": Colors.BLUE, "left": "C6", "right": "D2", "up": "B0", "down": "F0", "clockwise": "", "antiCW": ""}],
-        ["A1", {"color": Colors.BLUE, "left": "C3", "right": "D5", "up": "B1", "down": "F1", "clockwise": "", "antiCW": ""}],
-        ["A2", {"color": Colors.BLUE, "left": "C0", "right": "D8", "up": "B2", "down": "F2", "clockwise": "", "antiCW": ""}],
-        ["A3", {"color": Colors.BLUE, "left": "C7", "right": "D1", "up": "B3", "down": "F3", "clockwise": "", "antiCW": ""}],
-        ["A4", {"color": Colors.BLUE, "left": "C4", "right": "D4", "up": "B4", "down": "F4", "clockwise": "", "antiCW": ""}],
-        ["A5", {"color": Colors.BLUE, "left": "C1", "right": "D7", "up": "B5", "down": "F5", "clockwise": "", "antiCW": ""}],
-        ["A6", {"color": Colors.BLUE, "left": "C8", "right": "D0", "up": "B6", "down": "F6", "clockwise": "", "antiCW": ""}],
-        ["A7", {"color": Colors.BLUE, "left": "C5", "right": "D3", "up": "B7", "down": "F7", "clockwise": "", "antiCW": ""}],
-        ["A8", {"color": Colors.BLUE, "left": "C2", "right": "D6", "up": "B8", "down": "F8", "clockwise": "", "antiCW": ""}],
+        ["A0", {"color": Colors.BLUE, "left": "C6", "right": "D2", "up": "B0", "down": "F0", "clockwise": "A6", "antiCW": "A2"}],
+        ["A1", {"color": Colors.BLUE, "left": "C3", "right": "D5", "up": "B1", "down": "F1", "clockwise": "A3", "antiCW": "A5"}],
+        ["A2", {"color": Colors.BLUE, "left": "C0", "right": "D8", "up": "B2", "down": "F2", "clockwise": "A0", "antiCW": "A8"}],
+        ["A3", {"color": Colors.BLUE, "left": "C7", "right": "D1", "up": "B3", "down": "F3", "clockwise": "A7", "antiCW": "A1"}],
+        ["A4", {"color": Colors.BLUE, "left": "C4", "right": "D4", "up": "B4", "down": "F4", "clockwise": "A4", "antiCW": "A4"}],
+        ["A5", {"color": Colors.BLUE, "left": "C1", "right": "D7", "up": "B5", "down": "F5", "clockwise": "A1", "antiCW": "A7"}],
+        ["A6", {"color": Colors.BLUE, "left": "C8", "right": "D0", "up": "B6", "down": "F6", "clockwise": "A8", "antiCW": "A0"}],
+        ["A7", {"color": Colors.BLUE, "left": "C5", "right": "D3", "up": "B7", "down": "F7", "clockwise": "A5", "antiCW": "A3"}],
+        ["A8", {"color": Colors.BLUE, "left": "C2", "right": "D6", "up": "B8", "down": "F8", "clockwise": "A2", "antiCW": "A6"}],
         // Top Layer (row-rotation edge-case)
-        ["B0", {"color": Colors.YELLOW, "left": "D0", "right": "C0", "up": "E0", "down": "A0", "clockwise": "", "antiCW": ""}],
-        ["B1", {"color": Colors.YELLOW, "left": "D1", "right": "C1", "up": "E1", "down": "A1", "clockwise": "", "antiCW": ""}],
-        ["B2", {"color": Colors.YELLOW, "left": "D2", "right": "C2", "up": "E2", "down": "A2", "clockwise": "", "antiCW": ""}],
-        ["B3", {"color": Colors.YELLOW, "left": "D3", "right": "C3", "up": "E3", "down": "A3", "clockwise": "", "antiCW": ""}],
-        ["B4", {"color": Colors.YELLOW, "left": "D4", "right": "C4", "up": "E4", "down": "A4", "clockwise": "", "antiCW": ""}],
-        ["B5", {"color": Colors.YELLOW, "left": "D5", "right": "C5", "up": "E5", "down": "A5", "clockwise": "", "antiCW": ""}],
-        ["B6", {"color": Colors.YELLOW, "left": "D6", "right": "C6", "up": "E6", "down": "A6", "clockwise": "", "antiCW": ""}],
-        ["B7", {"color": Colors.YELLOW, "left": "D7", "right": "C7", "up": "E7", "down": "A7", "clockwise": "", "antiCW": ""}],
-        ["B8", {"color": Colors.YELLOW, "left": "D8", "right": "C8", "up": "E8", "down": "A8", "clockwise": "", "antiCW": ""}],
+        ["B0", {"color": Colors.YELLOW, "left": "D0", "right": "C0", "up": "E0", "down": "A0", "clockwise": "B6", "antiCW": "B2"}],
+        ["B1", {"color": Colors.YELLOW, "left": "D1", "right": "C1", "up": "E1", "down": "A1", "clockwise": "B3", "antiCW": "B5"}],
+        ["B2", {"color": Colors.YELLOW, "left": "D2", "right": "C2", "up": "E2", "down": "A2", "clockwise": "B0", "antiCW": "B8"}],
+        ["B3", {"color": Colors.YELLOW, "left": "D3", "right": "C3", "up": "E3", "down": "A3", "clockwise": "B7", "antiCW": "B1"}],
+        ["B4", {"color": Colors.YELLOW, "left": "D4", "right": "C4", "up": "E4", "down": "A4", "clockwise": "B4", "antiCW": "B4"}],
+        ["B5", {"color": Colors.YELLOW, "left": "D5", "right": "C5", "up": "E5", "down": "A5", "clockwise": "B1", "antiCW": "B7"}],
+        ["B6", {"color": Colors.YELLOW, "left": "D6", "right": "C6", "up": "E6", "down": "A6", "clockwise": "B8", "antiCW": "B0"}],
+        ["B7", {"color": Colors.YELLOW, "left": "D7", "right": "C7", "up": "E7", "down": "A7", "clockwise": "B5", "antiCW": "B3"}],
+        ["B8", {"color": Colors.YELLOW, "left": "D8", "right": "C8", "up": "E8", "down": "A8", "clockwise": "B2", "antiCW": "B6"}],
         // Left Layer (column-rotation edge-case)
-        ["C0", {"color": Colors.RED, "left": "E6", "right": "A2", "up": "F8", "down": "B0", "clockwise": "", "antiCW": ""}],
-        ["C1", {"color": Colors.RED, "left": "E3", "right": "A5", "up": "F7", "down": "B1", "clockwise": "", "antiCW": ""}],
-        ["C2", {"color": Colors.RED, "left": "E0", "right": "A8", "up": "F6", "down": "B2", "clockwise": "", "antiCW": ""}],
-        ["C3", {"color": Colors.RED, "left": "E7", "right": "A1", "up": "F5", "down": "B3", "clockwise": "", "antiCW": ""}],
-        ["C4", {"color": Colors.RED, "left": "E4", "right": "A4", "up": "F4", "down": "B4", "clockwise": "", "antiCW": ""}],
-        ["C5", {"color": Colors.RED, "left": "E1", "right": "A7", "up": "F3", "down": "B5", "clockwise": "", "antiCW": ""}],
-        ["C6", {"color": Colors.RED, "left": "E8", "right": "A0", "up": "F2", "down": "B6", "clockwise": "", "antiCW": ""}],
-        ["C7", {"color": Colors.RED, "left": "E5", "right": "A3", "up": "F1", "down": "B7", "clockwise": "", "antiCW": ""}],
-        ["C8", {"color": Colors.RED, "left": "E2", "right": "A6", "up": "F0", "down": "B8", "clockwise": "", "antiCW": ""}],
+        ["C0", {"color": Colors.RED, "left": "E6", "right": "A2", "up": "F8", "down": "B0", "clockwise": "C6", "antiCW": "C2"}],
+        ["C1", {"color": Colors.RED, "left": "E3", "right": "A5", "up": "F7", "down": "B1", "clockwise": "C3", "antiCW": "C5"}],
+        ["C2", {"color": Colors.RED, "left": "E0", "right": "A8", "up": "F6", "down": "B2", "clockwise": "C0", "antiCW": "C8"}],
+        ["C3", {"color": Colors.RED, "left": "E7", "right": "A1", "up": "F5", "down": "B3", "clockwise": "C7", "antiCW": "C1"}],
+        ["C4", {"color": Colors.RED, "left": "E4", "right": "A4", "up": "F4", "down": "B4", "clockwise": "C4", "antiCW": "C4"}],
+        ["C5", {"color": Colors.RED, "left": "E1", "right": "A7", "up": "F3", "down": "B5", "clockwise": "C1", "antiCW": "C7"}],
+        ["C6", {"color": Colors.RED, "left": "E8", "right": "A0", "up": "F2", "down": "B6", "clockwise": "C8", "antiCW": "C0"}],
+        ["C7", {"color": Colors.RED, "left": "E5", "right": "A3", "up": "F1", "down": "B7", "clockwise": "C5", "antiCW": "C3"}],
+        ["C8", {"color": Colors.RED, "left": "E2", "right": "A6", "up": "F0", "down": "B8", "clockwise": "C2", "antiCW": "C6"}],
         // Right Layer (column-rotation edge-case)
-        ["D0", {"color": Colors.ORANGE, "left": "A6", "right": "E2", "up": "F8", "down": "B0", "clockwise": "", "antiCW": ""}],
-        ["D1", {"color": Colors.ORANGE, "left": "A3", "right": "E5", "up": "F7", "down": "B1", "clockwise": "", "antiCW": ""}],
-        ["D2", {"color": Colors.ORANGE, "left": "A0", "right": "E8", "up": "F6", "down": "B2", "clockwise": "", "antiCW": ""}],
-        ["D3", {"color": Colors.ORANGE, "left": "A7", "right": "E1", "up": "F5", "down": "B3", "clockwise": "", "antiCW": ""}],
-        ["D4", {"color": Colors.ORANGE, "left": "A4", "right": "E4", "up": "F4", "down": "B4", "clockwise": "", "antiCW": ""}],
-        ["D5", {"color": Colors.ORANGE, "left": "A1", "right": "E7", "up": "F3", "down": "B5", "clockwise": "", "antiCW": ""}],
-        ["D6", {"color": Colors.ORANGE, "left": "A8", "right": "E0", "up": "F2", "down": "B6", "clockwise": "", "antiCW": ""}],
-        ["D7", {"color": Colors.ORANGE, "left": "A5", "right": "E3", "up": "F1", "down": "B7", "clockwise": "", "antiCW": ""}],
-        ["D8", {"color": Colors.ORANGE, "left": "A2", "right": "E6", "up": "F0", "down": "B8", "clockwise": "", "antiCW": ""}],
+        ["D0", {"color": Colors.ORANGE, "left": "A6", "right": "E2", "up": "F8", "down": "B0", "clockwise": "D6", "antiCW": "D2"}],
+        ["D1", {"color": Colors.ORANGE, "left": "A3", "right": "E5", "up": "F7", "down": "B1", "clockwise": "D3", "antiCW": "D5"}],
+        ["D2", {"color": Colors.ORANGE, "left": "A0", "right": "E8", "up": "F6", "down": "B2", "clockwise": "D0", "antiCW": "D8"}],
+        ["D3", {"color": Colors.ORANGE, "left": "A7", "right": "E1", "up": "F5", "down": "B3", "clockwise": "D7", "antiCW": "D1"}],
+        ["D4", {"color": Colors.ORANGE, "left": "A4", "right": "E4", "up": "F4", "down": "B4", "clockwise": "D4", "antiCW": "D4"}],
+        ["D5", {"color": Colors.ORANGE, "left": "A1", "right": "E7", "up": "F3", "down": "B5", "clockwise": "D1", "antiCW": "D7"}],
+        ["D6", {"color": Colors.ORANGE, "left": "A8", "right": "E0", "up": "F2", "down": "B6", "clockwise": "D8", "antiCW": "D0"}],
+        ["D7", {"color": Colors.ORANGE, "left": "A5", "right": "E3", "up": "F1", "down": "B7", "clockwise": "D5", "antiCW": "D3"}],
+        ["D8", {"color": Colors.ORANGE, "left": "A2", "right": "E6", "up": "F0", "down": "B8", "clockwise": "D2", "antiCW": "D6"}],
         // Front Layer
         ["E0", {"color": Colors.GREEN, "left": "D6", "right": "C2", "up": "F0", "down": "B0", "clockwise": "E6", "antiCW": "E2"}],
         ["E1", {"color": Colors.GREEN, "left": "D3", "right": "C5", "up": "F1", "down": "B1", "clockwise": "E3", "antiCW": "E5"}],
         ["E2", {"color": Colors.GREEN, "left": "D0", "right": "C8", "up": "F2", "down": "B2", "clockwise": "E0", "antiCW": "E8"}],
         ["E3", {"color": Colors.GREEN, "left": "D7", "right": "C1", "up": "F3", "down": "B3", "clockwise": "E7", "antiCW": "E1"}],
-        ["E4", {"color": Colors.GREEN, "left": "D4", "right": "C4", "up": "F4", "down": "B4", "clockwise": null, "antiCW": null}],
+        ["E4", {"color": Colors.GREEN, "left": "D4", "right": "C4", "up": "F4", "down": "B4", "clockwise": "E4", "antiCW": "E4"}],
         ["E5", {"color": Colors.GREEN, "left": "D1", "right": "C7", "up": "F5", "down": "B5", "clockwise": "E1", "antiCW": "E7"}],
         ["E6", {"color": Colors.GREEN, "left": "D8", "right": "C0", "up": "F6", "down": "B6", "clockwise": "E8", "antiCW": "E0"}],
         ["E7", {"color": Colors.GREEN, "left": "D5", "right": "C3", "up": "F7", "down": "B7", "clockwise": "E5", "antiCW": "E3"}],
         ["E8", {"color": Colors.GREEN, "left": "D2", "right": "C6", "up": "F8", "down": "B8", "clockwise": "E2", "antiCW": "E6"}],
         // Bottom Layer (row-rotation edge-case)
-        ["F0", {"color": Colors.WHITE, "left": "D8", "right": "C8", "up": "A0", "down": "E0", "clockwise": "", "antiCW": ""}],
-        ["F1", {"color": Colors.WHITE, "left": "D7", "right": "C7", "up": "A1", "down": "E1", "clockwise": "", "antiCW": ""}],
-        ["F2", {"color": Colors.WHITE, "left": "D6", "right": "C6", "up": "A2", "down": "E2", "clockwise": "", "antiCW": ""}],
-        ["F3", {"color": Colors.WHITE, "left": "D5", "right": "C5", "up": "A3", "down": "E3", "clockwise": "", "antiCW": ""}],
-        ["F4", {"color": Colors.WHITE, "left": "D4", "right": "C4", "up": "A4", "down": "E4", "clockwise": "", "antiCW": ""}],
-        ["F5", {"color": Colors.WHITE, "left": "D3", "right": "C3", "up": "A5", "down": "E5", "clockwise": "", "antiCW": ""}],
-        ["F6", {"color": Colors.WHITE, "left": "D2", "right": "C2", "up": "A6", "down": "E6", "clockwise": "", "antiCW": ""}],
-        ["F7", {"color": Colors.WHITE, "left": "D1", "right": "C1", "up": "A7", "down": "E7", "clockwise": "", "antiCW": ""}],
-        ["F8", {"color": Colors.WHITE, "left": "D0", "right": "C0", "up": "A8", "down": "E8", "clockwise": "", "antiCW": ""}],
+        ["F0", {"color": Colors.WHITE, "left": "D8", "right": "C8", "up": "A0", "down": "E0", "clockwise": "F6", "antiCW": "F2"}],
+        ["F1", {"color": Colors.WHITE, "left": "D7", "right": "C7", "up": "A1", "down": "E1", "clockwise": "F3", "antiCW": "F5"}],
+        ["F2", {"color": Colors.WHITE, "left": "D6", "right": "C6", "up": "A2", "down": "E2", "clockwise": "F0", "antiCW": "F8"}],
+        ["F3", {"color": Colors.WHITE, "left": "D5", "right": "C5", "up": "A3", "down": "E3", "clockwise": "F7", "antiCW": "F1"}],
+        ["F4", {"color": Colors.WHITE, "left": "D4", "right": "C4", "up": "A4", "down": "E4", "clockwise": "F4", "antiCW": "F4"}],
+        ["F5", {"color": Colors.WHITE, "left": "D3", "right": "C3", "up": "A5", "down": "E5", "clockwise": "F1", "antiCW": "F7"}],
+        ["F6", {"color": Colors.WHITE, "left": "D2", "right": "C2", "up": "A6", "down": "E6", "clockwise": "F8", "antiCW": "F0"}],
+        ["F7", {"color": Colors.WHITE, "left": "D1", "right": "C1", "up": "A7", "down": "E7", "clockwise": "F5", "antiCW": "F3"}],
+        ["F8", {"color": Colors.WHITE, "left": "D0", "right": "C0", "up": "A8", "down": "E8", "clockwise": "F2", "antiCW": "F6"}],
+    ]);
+    neighborRotationMap = new Map([
+        // Columns
+        ["col-1-up", Directions.ANTI_CLOCKWISE],
+        ["col-1-down", Directions.CLOCKWISE],
+        ["col-3-up", Directions.CLOCKWISE],
+        ["col-3-down", Directions.ANTI_CLOCKWISE],
+        // Rows
+        ["row-1-left", Directions.CLOCKWISE],
+        ["row-1-right", Directions.ANTI_CLOCKWISE],
+        ["row-3-left", Directions.ANTI_CLOCKWISE],
+        ["row-3-right", Directions.CLOCKWISE]
     ]);
     activeFace = Layers.FRONT;
 
@@ -113,7 +126,92 @@ class RubixCube {
                 break;
         }
     }
+
+    // Since Rubix wil always exist, the empty cells (colorless) can be hardcoded in the html
+    // this function will swap colors
+    toHTML() {
+
+    }
     // player-actions: select face(changeFace) / rowShift(left/right) / colShift(up/down) / rotateFace(clock/anti) / rotateOppositeFace(clock/anti)
 
     // TODO: tohtml functions
+
+    // ---------------------------------------------------------------------------------------------------------------------
+    // --------------- TESTING ---------------------------------------------------------------------------------------------
+    // ---------------------------------------------------------------------------------------------------------------------
+    // Testing Rotations functions (using another program or a physical rubix as control)
+
+    // Test 1: (Rubix-test-expected-outcome.png) (starts from rubix solved-state)
+    testShiftRow(face, rowNr, direction) {
+        // test: front face (E), row 1, left
+        // after test expect Rubix to be:
+        //                                A
+        //                        [blue, blue, blue]
+        //                        [blue, blue, blue]
+        //                         [red, red, red]
+        //         C                      B                           D
+        // [red, red, green]    [yellow, yellow, yellow]    [blue, orange, orange]
+        // [red, red, green]    [yellow, yellow, yellow]    [blue, orange, orange]
+        // [red, red, green]    [yellow, yellow, yellow]    [blue, orange, orange]
+        //                                E
+        //                     [orange, orange, orange]
+        //                      [green, green, green]
+        //                      [green, green, green]
+        //                                F
+        //                      [white, white, white]
+        //                      [white, white, white]
+        //                      [white, white, white]
+
+    }
+
+    // Test 2: (Rubix-test-expected-outcome.png)
+    testShiftColumn(face, colNr, direction) {
+        // test: after running Test 1 from layer-C shift column 3 up
+        // this also should rotate E clockwise (use Layer enum to get relationship info see docs > info.txt)
+        // use neighborRotationMap to determine rot-direction for neighbor(E) from above step
+        // after test expect Rubix to be:
+        //                                A
+        //                        [blue, blue, blue]
+        //                        [blue, blue, blue]
+        //                         [red, red, red]
+        //         C                      B                           D
+        // [red, red, green]    [yellow, yellow, yellow]    [blue, orange, orange]
+        // [red, red, green]    [yellow, yellow, yellow]    [blue, orange, orange]
+        // [white, white, white]    [red, red, green]       [yellow, yellow, yellow]
+        //                                E
+        //                      [green, green, orange]
+        //                      [green, green, orange]
+        //                      [green, green, orange]
+        //                                F
+        //                      [orange, orange, blue]
+        //                      [white, white, white]
+        //                      [white, white, white]
+
+    }
+
+    // happens during Test 2
+    // rotate is essentially a helperfunction for shiftRow & shiftCol (used for case rowNr or colNr in (1,3))
+    testRotate(layerLetter, direction) {
+        // test: test front-face clockwise-rotation automatically during Test 2
+    }
+
+    printFace(faceLetter) {
+        const colors = [];
+        for (let i = 0; i < 9; i++) {
+            let color = this.rubixConfig.get(`${faceLetter}${i}`).color;
+            colors.push(color.name);
+        }
+        console.log(`## ${faceLetter} ##`);
+        console.log(colors[0], colors[1], colors[2]);
+        console.log(colors[3], colors[4], colors[5]);
+        console.log(colors[6], colors[7], colors[8]);
+    }
+
+    printRubix() {
+        const letters = ["A", "B", "C", "D", "E", "F"];
+        letters.forEach((letter) => this.printFace(letter));
+    }
+
+
+
 }

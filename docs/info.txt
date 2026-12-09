@@ -1,28 +1,5 @@
 https://getbootstrap.com/docs/6.0/examples/cheatsheet/
 
-CSS: layout design:
-*{
-    border: 1px solid red;
-}
-
-JavaScript Map
-----------------------------------------------------------------------------------
-// Map method 1: (will use this method)
-// Map of Rubix-cell(key) -> neighbor-cells by player-movement(values)
-const RubixConfig = new Map([
-  ["E3", {"left": "D7", "right": "C1", "up": "F3", "down": "B3", "clock": "E7", "anti": "E1"}],
-  ["E4", {"left": "D4", "right": "C4", "up": "F4", "down": "B4", "clock": null, "anti": null}],
-  ["E5", {"left": "D1", "right": "C7", "up": "F5", "down": "B5", "clock": "E1", "anti": "E7"}]
-]);
-
-// Map method 2:
-const RubixConfig2 = new Map();
-RubixConfig2.set("E5", 
-    {"left": "D1", "right": "C7", "clock": "E1", "anti": "E7"});
-RubixConfig2.set("E4", 
-    {"left": "D4", "right": "C4", "clock": null, "anti": null});
-----------------------------------------------------------------------------------
-
 Rubix attributes:
 -----------------
 - 6 grids of colors
@@ -61,3 +38,51 @@ Could have
 - reversing steps
 - tracking steps & displaying hints on the current recommended move
 - user-chosen color-scheme (from a limited set of color-options)
+
+
+CSS: layout design:
+*{
+    border: 1px solid red;
+}
+
+JavaScript Map
+----------------------------------------------------------------------------------
+// Map method 1: (will use this method)
+// Map of Rubix-cell(key) -> neighbor-cells by player-movement(values)
+const RubixConfig = new Map([
+  ["E3", {"left": "D7", "right": "C1", "up": "F3", "down": "B3", "clock": "E7", "anti": "E1"}],
+  ["E4", {"left": "D4", "right": "C4", "up": "F4", "down": "B4", "clock": null, "anti": null}],
+  ["E5", {"left": "D1", "right": "C7", "up": "F5", "down": "B5", "clock": "E1", "anti": "E7"}]
+]);
+
+// Map method 2:
+const RubixConfig2 = new Map();
+RubixConfig2.set("E5", 
+    {"left": "D1", "right": "C7", "clock": "E1", "anti": "E7"});
+RubixConfig2.set("E4", 
+    {"left": "D4", "right": "C4", "clock": null, "anti": null});
+----------------------------------------------------------------------------------
+
+Code info:
+----------
+There are 3 basic actions that will happen:
+- choose layer (facing player)
+  -> visually changes the main-table colors and sets RubixCube.activeFace to Layers.FRONT|LEFT|...
+- rotate column(1|2|3) up|down
+  -> rotate col 2 makes all the up|down neighbors swap colors
+  -> rotate col 1|3 is more complex:
+     - all up|down neighbors swap color
+     - depending on col-number, based on Layer enum relationship we know
+       the rotate direction (clockwise|anti-clockwise) derived
+  -> Example: From Layer.FRONT rotate col 1 up and rotate col 3 up
+    -> knowing we are at Layer.FRONT rotating col 1 this wil impact the layer to the left
+       Layer.FRONT.left = "C", we know "C"-layer has to rotate all of it's colors
+       a Map can be used to keep the limited possible combinations of movements
+       keystring = col-<colNr>-<direction>
+       key: col-1-up, value: "anti-clockwise"
+       key: col-1-down, value: "clockwise"
+       key: col-3-up, value: "clockwise"
+       key: col-3-down, value: "anti-clockwise"
+- rotate row(1|2|3) left|right
+  -> see above (column), from a different perspective
+  -> same, extra rotation step when rotating row(1|3)
