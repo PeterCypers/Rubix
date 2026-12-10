@@ -5,9 +5,7 @@ function init() {
   console.log(Colors.RED);
   // Colors.RED
   const rubix = new RubixCube();
-  console.log(rubix.activeFace);
-  rubix.printFace("A");
-  rubix.printRubix();
+  rubix.testShiftRow();
 }
 
 window.onload = init;
