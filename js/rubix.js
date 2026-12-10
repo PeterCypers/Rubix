@@ -12,15 +12,15 @@ export class RubixCube {
     rubixConfig = new Map([
         // TODO: clockwise & anti-clockwise rotations
         // Back Layer
-        ["A0", {"color": Colors.BLUE, "left": "C6", "right": "D2", "up": "B0", "down": "F0", "clockwise": "A6", "antiCW": "A2"}],
-        ["A1", {"color": Colors.BLUE, "left": "C3", "right": "D5", "up": "B1", "down": "F1", "clockwise": "A3", "antiCW": "A5"}],
-        ["A2", {"color": Colors.BLUE, "left": "C0", "right": "D8", "up": "B2", "down": "F2", "clockwise": "A0", "antiCW": "A8"}],
-        ["A3", {"color": Colors.BLUE, "left": "C7", "right": "D1", "up": "B3", "down": "F3", "clockwise": "A7", "antiCW": "A1"}],
-        ["A4", {"color": Colors.BLUE, "left": "C4", "right": "D4", "up": "B4", "down": "F4", "clockwise": "A4", "antiCW": "A4"}],
-        ["A5", {"color": Colors.BLUE, "left": "C1", "right": "D7", "up": "B5", "down": "F5", "clockwise": "A1", "antiCW": "A7"}],
-        ["A6", {"color": Colors.BLUE, "left": "C8", "right": "D0", "up": "B6", "down": "F6", "clockwise": "A8", "antiCW": "A0"}],
-        ["A7", {"color": Colors.BLUE, "left": "C5", "right": "D3", "up": "B7", "down": "F7", "clockwise": "A5", "antiCW": "A3"}],
-        ["A8", {"color": Colors.BLUE, "left": "C2", "right": "D6", "up": "B8", "down": "F8", "clockwise": "A2", "antiCW": "A6"}],
+        ["A0", {"color": Colors.BLUE, "left": "C6", "right": "D2", "up": "F8", "down": "F0", "clockwise": "A6", "antiCW": "A2"}],
+        ["A1", {"color": Colors.BLUE, "left": "C3", "right": "D5", "up": "F7", "down": "F1", "clockwise": "A3", "antiCW": "A5"}],
+        ["A2", {"color": Colors.BLUE, "left": "C0", "right": "D8", "up": "F6", "down": "F2", "clockwise": "A0", "antiCW": "A8"}],
+        ["A3", {"color": Colors.BLUE, "left": "C7", "right": "D1", "up": "F5", "down": "F3", "clockwise": "A7", "antiCW": "A1"}],
+        ["A4", {"color": Colors.BLUE, "left": "C4", "right": "D4", "up": "F4", "down": "F4", "clockwise": "A4", "antiCW": "A4"}],
+        ["A5", {"color": Colors.BLUE, "left": "C1", "right": "D7", "up": "F3", "down": "F5", "clockwise": "A1", "antiCW": "A7"}],
+        ["A6", {"color": Colors.BLUE, "left": "C8", "right": "D0", "up": "F2", "down": "F6", "clockwise": "A8", "antiCW": "A0"}],
+        ["A7", {"color": Colors.BLUE, "left": "C5", "right": "D3", "up": "F1", "down": "F7", "clockwise": "A5", "antiCW": "A3"}],
+        ["A8", {"color": Colors.BLUE, "left": "C2", "right": "D6", "up": "F0", "down": "F8", "clockwise": "A2", "antiCW": "A6"}],
         // Top Layer (row-rotation edge-case)
         ["B0", {"color": Colors.YELLOW, "left": "D0", "right": "C0", "up": "E0", "down": "A0", "clockwise": "B6", "antiCW": "B2"}],
         ["B1", {"color": Colors.YELLOW, "left": "D1", "right": "C1", "up": "E1", "down": "A1", "clockwise": "B3", "antiCW": "B5"}],
@@ -62,6 +62,7 @@ export class RubixCube {
         ["E7", {"color": Colors.GREEN, "left": "D5", "right": "C3", "up": "F7", "down": "B7", "clockwise": "E5", "antiCW": "E3"}],
         ["E8", {"color": Colors.GREEN, "left": "D2", "right": "C6", "up": "F8", "down": "B8", "clockwise": "E2", "antiCW": "E6"}],
         // Bottom Layer (row-rotation edge-case)
+        // Bottom Layer (side-face col-shift edge-case) explenation: when col-shifting left or right bottom layer is flipped upside down and has different neighbors -> alt-direction
         ["F0", {"color": Colors.WHITE, "left": "D8", "right": "C8", "up": "A0", "down": "E0", "clockwise": "F6", "antiCW": "F2"}],
         ["F1", {"color": Colors.WHITE, "left": "D7", "right": "C7", "up": "A1", "down": "E1", "clockwise": "F3", "antiCW": "F5"}],
         ["F2", {"color": Colors.WHITE, "left": "D6", "right": "C6", "up": "A2", "down": "E2", "clockwise": "F0", "antiCW": "F8"}],
@@ -119,7 +120,7 @@ export class RubixCube {
         }
         // Determine rotate direction
         if ([1,3].includes(rowNr)) {
-            neighborLayerRotateDirection = this.neighborRotationMap.get(`col-${rowNr}-${direction}`);
+            neighborLayerRotateDirection = this.neighborRotationMap.get(`row-${rowNr}-${direction}`);
         }
         // Rotate selected neighbor-layer
         if (neighborLayerToRotate) {
@@ -154,9 +155,57 @@ export class RubixCube {
         }
     }
 
+    // this function could be integrated in rowColorShift -> more DRY, less readable
     colColorShift(colNr, direction) {
         // if col1(left) -> also rotate activeFace.Left (todo:figure out clock or anti-clockwise)
         // if col3(right) -> also rotate activeFace.right (todo:figure out clock or anti-clockwise)
+        // ############# Case Edge Cols cause neighbor-layer rotation #############
+        let neighborLayerToRotate = null;
+        let neighborLayerRotateDirection = null; // clockwise|anti-clockwise
+        // Left Column Case -> select left neighbor
+        if (colNr == 1) {
+            neighborLayerToRotate = this.activeFace["left"];
+        }
+        // Right Column Case -> select right neighbor
+        if (colNr == 3){
+            neighborLayerToRotate = this.activeFace["right"];
+        }
+        // Determine rotate direction
+        if ([1,3].includes(colNr)) {
+            neighborLayerRotateDirection = this.neighborRotationMap.get(`col-${colNr}-${direction}`);
+        }
+        // Rotate selected neighbor-layer
+        if (neighborLayerToRotate) {
+            this.layerColorRotation(neighborLayerToRotate, neighborLayerRotateDirection);
+        }
+        // ########################################################################
+        const cellsInFlux = []; // all cells that will change color
+        const activeCells = this.layerRowColMap.get(this.activeFace.letter)[`col_${colNr}`];
+        cellsInFlux.push(...activeCells);
+        const upCells = []; // needed to determine the back cells (current + up + up)
+        activeCells.forEach((cell) => {
+            // these directions can be hardcoded since we're simply going around the rubix and collecting all cells
+            upCells.push(this.rubixConfig.get(cell)["up"]); // add up cells to temp-list to access up-of-up cells (back)
+            cellsInFlux.push(this.rubixConfig.get(cell)["up"]);
+            cellsInFlux.push(this.rubixConfig.get(cell)["down"]);
+        });
+        upCells.forEach((cell) => {
+            // "up" has to stay hardcoded here we recover the back cells by going up -> up
+            cellsInFlux.push(this.rubixConfig.get(cell)["up"]);
+        });
+        // To change color an extra buffer-step is required
+        // consider: C8(Red) becomes E2(Green) => C8(Green), now A6(Blue) also becomes C8(Green)
+        // store all cells in-flux in a newcolormap and change rubixcells after all newcolors are determined
+        console.log(cellsInFlux);
+        const newColors = new Map();
+        cellsInFlux.forEach((cell) => {
+            // rubix-get-chain to get movement-neighborcolor
+            newColors.set(cell, this.rubixConfig.get(this.rubixConfig.get(cell)[direction]).color);
+        });
+        // finally change colors in the RubixCube
+        for (const [cell, newColor] of newColors.entries()) {
+            this.rubixConfig.get(cell).color = newColor;
+        }
     }
     /**
      * 
@@ -246,7 +295,18 @@ export class RubixCube {
         //                      [orange, orange, blue]
         //                      [white, white, white]
         //                      [white, white, white]
+        // testcases
+        // columns(1,2,3) for A(back),B(top),E(front=default),F(bottom) -> colors should be ok
+        // columns for C,D -> colors may not be ok -> implement bottom-layer edge-case
+        this.changeFace("back")
+        this.colColorShift(1, "up");
+        this.printRubix();
 
+
+        // base testcase:
+        // this.changeFace("left");
+        // this.colColorShift(3, "up");
+        // this.printRubix();
     }
 
     // happens during Test 2
