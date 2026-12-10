@@ -5,8 +5,8 @@ function init() {
   console.log(Colors.RED);
   // Colors.RED
   const rubix = new RubixCube();
-  // rubix.testShiftRow();
-  rubix.testShiftColumn();
+  rubix.testShiftRow();
+  // rubix.testShiftColumn();
 }
 
 window.onload = init;
