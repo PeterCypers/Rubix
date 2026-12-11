@@ -99,7 +99,32 @@ export class RubixCube {
     }
 
     shuffle() {
+        // back: A
+        // top: B
+        // left: C
+        // right: D
+        // front: E
+        // bottom: F
+        // Layer-shuffle-sequence:
+        const shuffles = ["back", "top", "left", "right", "front", "bottom", "back", "top", "left", "right", "front", "bottom", "back", "top", "left", "right", "front", "bottom", "back", "top", "left", "right", "front", "bottom", "back", "top", "left", "right", "front", "bottom"];
 
+        while (shuffles.length > 0) {
+            this.changeFace(shuffles.shift()); // removes 1st element in the list and sets activeFace to that layer
+            let colRowSelector = Math.round(Math.random()); // 0 or 1
+            let upDownLeftRightRandomIndex = Math.round(Math.random()); // 0 or 1
+            let shuffleRowOrColNumber = Math.round(Math.random() * 2) + 1; // 1 or 2 or 3
+            let direction;
+            // shuffle Row
+            if (colRowSelector == 0) {
+                direction = ["left", "right"][upDownLeftRightRandomIndex];
+                this.rowColorShift(shuffleRowOrColNumber, direction);
+            }
+            // shuffle Col
+            if (colRowSelector == 1) {
+                direction = ["up", "down"][upDownLeftRightRandomIndex];
+                this.colColorShift(shuffleRowOrColNumber, direction);
+            }
+        }
     }
 
     // Color Changing functions

@@ -4,5 +4,5 @@ export const Directions = Object.freeze({
     UP: "up",
     DOWN: "down",
     CLOCKWISE: "clockwise",
-    ANTI_CLOCKWISE: "anti-clockwise"
+    ANTI_CLOCKWISE: "antiCW"
 });
