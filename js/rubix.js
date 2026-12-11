@@ -11,66 +11,66 @@ export class RubixCube {
      */
     rubixConfig = new Map([
         // TODO: clockwise & anti-clockwise rotations
-        // Back Layer
-        ["A0", {"color": Colors.BLUE, "left": ["A0","C6","E8","D2"], "right": ["","D2","",""], "up": ["","F8","",""], "down": ["","F0","",""], "clockwise": ["","A6","",""], "antiCW": ["","A2","",""]}],
-        ["A1", {"color": Colors.BLUE, "left": ["A1","C3","E7","D5"], "right": ["","D5","",""], "up": ["","F7","",""], "down": ["","F1","",""], "clockwise": ["","A3","",""], "antiCW": ["","A5","",""]}],
-        ["A2", {"color": Colors.BLUE, "left": ["A2","C0","E6","D8"], "right": ["","D8","",""], "up": ["","F6","",""], "down": ["","F2","",""], "clockwise": ["","A0","",""], "antiCW": ["","A8","",""]}],
-        ["A3", {"color": Colors.BLUE, "left": ["A3","C7","E5","D1"], "right": ["","D1","",""], "up": ["","F5","",""], "down": ["","F3","",""], "clockwise": ["","A7","",""], "antiCW": ["","A1","",""]}],
-        ["A4", {"color": Colors.BLUE, "left": ["A4","C4","E4","D4"], "right": ["","D4","",""], "up": ["","F4","",""], "down": ["","F4","",""], "clockwise": ["","A4","",""], "antiCW": ["","A4","",""]}],
-        ["A5", {"color": Colors.BLUE, "left": ["A5","C1","E3","D7"], "right": ["","D7","",""], "up": ["","F3","",""], "down": ["","F5","",""], "clockwise": ["","A1","",""], "antiCW": ["","A7","",""]}],
-        ["A6", {"color": Colors.BLUE, "left": ["A6","C8","E2","D0"], "right": ["","D0","",""], "up": ["","F2","",""], "down": ["","F6","",""], "clockwise": ["","A8","",""], "antiCW": ["","A0","",""]}],
-        ["A7", {"color": Colors.BLUE, "left": ["A7","C5","E1","D3"], "right": ["","D3","",""], "up": ["","F1","",""], "down": ["","F7","",""], "clockwise": ["","A5","",""], "antiCW": ["","A3","",""]}],
-        ["A8", {"color": Colors.BLUE, "left": ["A8","C2","E0","D6"], "right": ["","D6","",""], "up": ["","F0","",""], "down": ["","F8","",""], "clockwise": ["","A2","",""], "antiCW": ["","A6","",""]}],
+        // Back Layer (edge-case col-rotation is reversed as visually this layer is upside down)
+        ["A0", {"color": Colors.BLUE, "left": ["A0","C6","E8","D2"], "right": ["A0","D2","E8","C6"], "up": ["A0","F0","E0","B0"], "down": ["A0","B0","E0","F0"], "clockwise": ["","A6","",""], "antiCW": ["","A2","",""]}],
+        ["A1", {"color": Colors.BLUE, "left": ["A1","C3","E7","D5"], "right": ["A1","D5","E7","C3"], "up": ["A1","F1","E1","B1"], "down": ["A1","B1","E1","F1"], "clockwise": ["","A3","",""], "antiCW": ["","A5","",""]}],
+        ["A2", {"color": Colors.BLUE, "left": ["A2","C0","E6","D8"], "right": ["A2","D8","E6","C0"], "up": ["A2","F2","E2","B2"], "down": ["A2","B2","E2","F2"], "clockwise": ["","A0","",""], "antiCW": ["","A8","",""]}],
+        ["A3", {"color": Colors.BLUE, "left": ["A3","C7","E5","D1"], "right": ["A3","D1","E5","C7"], "up": ["A3","F3","E3","B3"], "down": ["A3","B3","E3","F3"], "clockwise": ["","A7","",""], "antiCW": ["","A1","",""]}],
+        ["A4", {"color": Colors.BLUE, "left": ["A4","C4","E4","D4"], "right": ["A4","D4","E4","C4"], "up": ["A4","F4","E4","B4"], "down": ["A4","B4","E4","F4"], "clockwise": ["","A4","",""], "antiCW": ["","A4","",""]}],
+        ["A5", {"color": Colors.BLUE, "left": ["A5","C1","E3","D7"], "right": ["A5","D7","E3","C1"], "up": ["A5","F5","E5","B5"], "down": ["A5","B5","E5","F5"], "clockwise": ["","A1","",""], "antiCW": ["","A7","",""]}],
+        ["A6", {"color": Colors.BLUE, "left": ["A6","C8","E2","D0"], "right": ["A6","D0","E2","C8"], "up": ["A6","F6","E6","B6"], "down": ["A6","B6","E6","F6"], "clockwise": ["","A8","",""], "antiCW": ["","A0","",""]}],
+        ["A7", {"color": Colors.BLUE, "left": ["A7","C5","E1","D3"], "right": ["A7","D3","E1","C5"], "up": ["A7","F7","E7","B7"], "down": ["A7","B7","E7","F7"], "clockwise": ["","A5","",""], "antiCW": ["","A3","",""]}],
+        ["A8", {"color": Colors.BLUE, "left": ["A8","C2","E0","D6"], "right": ["A8","D6","E0","C2"], "up": ["A8","F8","E8","B8"], "down": ["A8","B8","E8","F8"], "clockwise": ["","A2","",""], "antiCW": ["","A6","",""]}],
         // Top Layer (row-rotation edge-case)
-        ["B0", {"color": Colors.YELLOW, "left": ["B0","D0","F8","C0"], "right": ["","C0","",""], "up": ["","E0","",""], "down": ["","A0","",""], "clockwise": ["","B6","",""], "antiCW": ["","B2","",""]}],
-        ["B1", {"color": Colors.YELLOW, "left": ["B1","D1","F7","C1"], "right": ["","C1","",""], "up": ["","E1","",""], "down": ["","A1","",""], "clockwise": ["","B3","",""], "antiCW": ["","B5","",""]}],
-        ["B2", {"color": Colors.YELLOW, "left": ["B2","D2","F6","C2"], "right": ["","C2","",""], "up": ["","E2","",""], "down": ["","A2","",""], "clockwise": ["","B0","",""], "antiCW": ["","B8","",""]}],
-        ["B3", {"color": Colors.YELLOW, "left": ["B3","D3","F5","C3"], "right": ["","C3","",""], "up": ["","E3","",""], "down": ["","A3","",""], "clockwise": ["","B7","",""], "antiCW": ["","B1","",""]}],
-        ["B4", {"color": Colors.YELLOW, "left": ["B4","D4","F4","C4"], "right": ["","C4","",""], "up": ["","E4","",""], "down": ["","A4","",""], "clockwise": ["","B4","",""], "antiCW": ["","B4","",""]}],
-        ["B5", {"color": Colors.YELLOW, "left": ["B5","D5","F3","C5"], "right": ["","C5","",""], "up": ["","E5","",""], "down": ["","A5","",""], "clockwise": ["","B1","",""], "antiCW": ["","B7","",""]}],
-        ["B6", {"color": Colors.YELLOW, "left": ["B6","D6","F2","C6"], "right": ["","C6","",""], "up": ["","E6","",""], "down": ["","A6","",""], "clockwise": ["","B8","",""], "antiCW": ["","B0","",""]}],
-        ["B7", {"color": Colors.YELLOW, "left": ["B7","D7","F1","C7"], "right": ["","C7","",""], "up": ["","E7","",""], "down": ["","A7","",""], "clockwise": ["","B5","",""], "antiCW": ["","B3","",""]}],
-        ["B8", {"color": Colors.YELLOW, "left": ["B8","D8","F0","C8"], "right": ["","C8","",""], "up": ["","E8","",""], "down": ["","A8","",""], "clockwise": ["","B2","",""], "antiCW": ["","B6","",""]}],
+        ["B0", {"color": Colors.YELLOW, "left": ["B0","D0","F8","C0"], "right": ["B0","C0","F8","D0"], "up": ["B0","E0","F0","A0"], "down": ["B0","A0","F0","E0"], "clockwise": ["","B6","",""], "antiCW": ["","B2","",""]}],
+        ["B1", {"color": Colors.YELLOW, "left": ["B1","D1","F7","C1"], "right": ["B1","C1","F7","D1"], "up": ["B1","E1","F1","A1"], "down": ["B1","A1","F1","E1"], "clockwise": ["","B3","",""], "antiCW": ["","B5","",""]}],
+        ["B2", {"color": Colors.YELLOW, "left": ["B2","D2","F6","C2"], "right": ["B2","C2","F6","D2"], "up": ["B2","E2","F2","A2"], "down": ["B2","A2","F2","E2"], "clockwise": ["","B0","",""], "antiCW": ["","B8","",""]}],
+        ["B3", {"color": Colors.YELLOW, "left": ["B3","D3","F5","C3"], "right": ["B3","C3","F5","D3"], "up": ["B3","E3","F3","A3"], "down": ["B3","A3","F3","E3"], "clockwise": ["","B7","",""], "antiCW": ["","B1","",""]}],
+        ["B4", {"color": Colors.YELLOW, "left": ["B4","D4","F4","C4"], "right": ["B4","C4","F4","D4"], "up": ["B4","E4","F4","A4"], "down": ["B4","A4","F4","E4"], "clockwise": ["","B4","",""], "antiCW": ["","B4","",""]}],
+        ["B5", {"color": Colors.YELLOW, "left": ["B5","D5","F3","C5"], "right": ["B5","C5","F3","D5"], "up": ["B5","E5","F5","A5"], "down": ["B5","A5","F5","E5"], "clockwise": ["","B1","",""], "antiCW": ["","B7","",""]}],
+        ["B6", {"color": Colors.YELLOW, "left": ["B6","D6","F2","C6"], "right": ["B6","C6","F2","D6"], "up": ["B6","E6","F6","A6"], "down": ["B6","A6","F6","E6"], "clockwise": ["","B8","",""], "antiCW": ["","B0","",""]}],
+        ["B7", {"color": Colors.YELLOW, "left": ["B7","D7","F1","C7"], "right": ["B7","C7","F1","D7"], "up": ["B7","E7","F7","A7"], "down": ["B7","A7","F7","E7"], "clockwise": ["","B5","",""], "antiCW": ["","B3","",""]}],
+        ["B8", {"color": Colors.YELLOW, "left": ["B8","D8","F0","C8"], "right": ["B8","C8","F0","D8"], "up": ["B8","E8","F8","A8"], "down": ["B8","A8","F8","E8"], "clockwise": ["","B2","",""], "antiCW": ["","B6","",""]}],
         // Left Layer (column-rotation edge-case)
-        ["C0", {"color": Colors.RED, "left": ["C0","E6","D8","A2"], "right": ["","A2","",""], "up": ["","F8","",""], "down": ["","B0","",""], "clockwise": ["","C6","",""], "antiCW": ["","C2","",""]}],
-        ["C1", {"color": Colors.RED, "left": ["C1","E3","D7","A5"], "right": ["","A5","",""], "up": ["","F7","",""], "down": ["","B1","",""], "clockwise": ["","C3","",""], "antiCW": ["","C5","",""]}],
-        ["C2", {"color": Colors.RED, "left": ["C2","E0","D6","A8"], "right": ["","A8","",""], "up": ["","F6","",""], "down": ["","B2","",""], "clockwise": ["","C0","",""], "antiCW": ["","C8","",""]}],
-        ["C3", {"color": Colors.RED, "left": ["C3","E7","D5","A1"], "right": ["","A1","",""], "up": ["","F5","",""], "down": ["","B3","",""], "clockwise": ["","C7","",""], "antiCW": ["","C1","",""]}],
-        ["C4", {"color": Colors.RED, "left": ["C4","E4","D4","A4"], "right": ["","A4","",""], "up": ["","F4","",""], "down": ["","B4","",""], "clockwise": ["","C4","",""], "antiCW": ["","C4","",""]}],
-        ["C5", {"color": Colors.RED, "left": ["C5","E1","D3","A7"], "right": ["","A7","",""], "up": ["","F3","",""], "down": ["","B5","",""], "clockwise": ["","C1","",""], "antiCW": ["","C7","",""]}],
-        ["C6", {"color": Colors.RED, "left": ["C6","E8","D2","A0"], "right": ["","A0","",""], "up": ["","F2","",""], "down": ["","B6","",""], "clockwise": ["","C8","",""], "antiCW": ["","C0","",""]}],
-        ["C7", {"color": Colors.RED, "left": ["C7","E5","D1","A3"], "right": ["","A3","",""], "up": ["","F1","",""], "down": ["","B7","",""], "clockwise": ["","C5","",""], "antiCW": ["","C3","",""]}],
-        ["C8", {"color": Colors.RED, "left": ["C8","E2","D0","A6"], "right": ["","A6","",""], "up": ["","F0","",""], "down": ["","B8","",""], "clockwise": ["","C2","",""], "antiCW": ["","C6","",""]}],
+        ["C0", {"color": Colors.RED, "left": ["C0","E6","D8","A2"], "right": ["C0","A2","D8","E6"], "up": ["C0","F8","D0","B0"], "down": ["C0","B0","D0","F8"], "clockwise": ["","C6","",""], "antiCW": ["","C2","",""]}],
+        ["C1", {"color": Colors.RED, "left": ["C1","E3","D7","A5"], "right": ["C1","A5","D7","E3"], "up": ["C1","F7","D1","B1"], "down": ["C1","B1","D1","F7"], "clockwise": ["","C3","",""], "antiCW": ["","C5","",""]}],
+        ["C2", {"color": Colors.RED, "left": ["C2","E0","D6","A8"], "right": ["C2","A8","D6","E0"], "up": ["C2","F6","D2","B2"], "down": ["C2","B2","D2","F6"], "clockwise": ["","C0","",""], "antiCW": ["","C8","",""]}],
+        ["C3", {"color": Colors.RED, "left": ["C3","E7","D5","A1"], "right": ["C3","A1","D5","E7"], "up": ["C3","F5","D3","B3"], "down": ["C3","B3","D3","F5"], "clockwise": ["","C7","",""], "antiCW": ["","C1","",""]}],
+        ["C4", {"color": Colors.RED, "left": ["C4","E4","D4","A4"], "right": ["C4","A4","D4","E4"], "up": ["C4","F4","D4","B4"], "down": ["C4","B4","D4","F4"], "clockwise": ["","C4","",""], "antiCW": ["","C4","",""]}],
+        ["C5", {"color": Colors.RED, "left": ["C5","E1","D3","A7"], "right": ["C5","A7","D3","E1"], "up": ["C5","F3","D5","B5"], "down": ["C5","B5","D5","F3"], "clockwise": ["","C1","",""], "antiCW": ["","C7","",""]}],
+        ["C6", {"color": Colors.RED, "left": ["C6","E8","D2","A0"], "right": ["C6","A0","D2","E8"], "up": ["C6","F2","D6","B6"], "down": ["C6","B6","D6","F2"], "clockwise": ["","C8","",""], "antiCW": ["","C0","",""]}],
+        ["C7", {"color": Colors.RED, "left": ["C7","E5","D1","A3"], "right": ["C7","A3","D1","E5"], "up": ["C7","F1","D7","B7"], "down": ["C7","B7","D7","F1"], "clockwise": ["","C5","",""], "antiCW": ["","C3","",""]}],
+        ["C8", {"color": Colors.RED, "left": ["C8","E2","D0","A6"], "right": ["C8","A6","D0","E2"], "up": ["C8","F0","D8","B8"], "down": ["C8","B8","D8","F0"], "clockwise": ["","C2","",""], "antiCW": ["","C6","",""]}],
         // Right Layer (column-rotation edge-case)
-        ["D0", {"color": Colors.ORANGE, "left": ["D0","A6","C8","E2"], "right": ["","E2","",""], "up": ["","F8","",""], "down": ["","B0","",""], "clockwise": ["","D6","",""], "antiCW": ["","D2","",""]}],
-        ["D1", {"color": Colors.ORANGE, "left": ["D1","A3","C7","E5"], "right": ["","E5","",""], "up": ["","F7","",""], "down": ["","B1","",""], "clockwise": ["","D3","",""], "antiCW": ["","D5","",""]}],
-        ["D2", {"color": Colors.ORANGE, "left": ["D2","A0","C6","E8"], "right": ["","E8","",""], "up": ["","F6","",""], "down": ["","B2","",""], "clockwise": ["","D0","",""], "antiCW": ["","D8","",""]}],
-        ["D3", {"color": Colors.ORANGE, "left": ["D3","A7","C5","E1"], "right": ["","E1","",""], "up": ["","F5","",""], "down": ["","B3","",""], "clockwise": ["","D7","",""], "antiCW": ["","D1","",""]}],
-        ["D4", {"color": Colors.ORANGE, "left": ["D4","A4","C4","E4"], "right": ["","E4","",""], "up": ["","F4","",""], "down": ["","B4","",""], "clockwise": ["","D4","",""], "antiCW": ["","D4","",""]}],
-        ["D5", {"color": Colors.ORANGE, "left": ["D5","A1","C3","E7"], "right": ["","E7","",""], "up": ["","F3","",""], "down": ["","B5","",""], "clockwise": ["","D1","",""], "antiCW": ["","D7","",""]}],
-        ["D6", {"color": Colors.ORANGE, "left": ["D6","A8","C2","E0"], "right": ["","E0","",""], "up": ["","F2","",""], "down": ["","B6","",""], "clockwise": ["","D8","",""], "antiCW": ["","D0","",""]}],
-        ["D7", {"color": Colors.ORANGE, "left": ["D7","A5","C1","E3"], "right": ["","E3","",""], "up": ["","F1","",""], "down": ["","B7","",""], "clockwise": ["","D5","",""], "antiCW": ["","D3","",""]}],
-        ["D8", {"color": Colors.ORANGE, "left": ["D8","A2","C0","E6"], "right": ["","E6","",""], "up": ["","F0","",""], "down": ["","B8","",""], "clockwise": ["","D2","",""], "antiCW": ["","D6","",""]}],
+        ["D0", {"color": Colors.ORANGE, "left": ["D0","A6","C8","E2"], "right": ["D0","E2","C8","A6"], "up": ["D0","F8","C0","B0"], "down": ["D0","B0","C0","F8"], "clockwise": ["","D6","",""], "antiCW": ["","D2","",""]}],
+        ["D1", {"color": Colors.ORANGE, "left": ["D1","A3","C7","E5"], "right": ["D1","E5","C7","A3"], "up": ["D1","F7","C1","B1"], "down": ["D1","B1","C1","F7"], "clockwise": ["","D3","",""], "antiCW": ["","D5","",""]}],
+        ["D2", {"color": Colors.ORANGE, "left": ["D2","A0","C6","E8"], "right": ["D2","E8","C6","A0"], "up": ["D2","F6","C2","B2"], "down": ["D2","B2","C2","F6"], "clockwise": ["","D0","",""], "antiCW": ["","D8","",""]}],
+        ["D3", {"color": Colors.ORANGE, "left": ["D3","A7","C5","E1"], "right": ["D3","E1","C5","A7"], "up": ["D3","F5","C3","B3"], "down": ["D3","B3","C3","F5"], "clockwise": ["","D7","",""], "antiCW": ["","D1","",""]}],
+        ["D4", {"color": Colors.ORANGE, "left": ["D4","A4","C4","E4"], "right": ["D4","E4","C4","A4"], "up": ["D4","F4","C4","B4"], "down": ["D4","B4","C4","F4"], "clockwise": ["","D4","",""], "antiCW": ["","D4","",""]}],
+        ["D5", {"color": Colors.ORANGE, "left": ["D5","A1","C3","E7"], "right": ["D5","E7","C3","A1"], "up": ["D5","F3","C5","B5"], "down": ["D5","B5","C5","F3"], "clockwise": ["","D1","",""], "antiCW": ["","D7","",""]}],
+        ["D6", {"color": Colors.ORANGE, "left": ["D6","A8","C2","E0"], "right": ["D6","E0","C2","A8"], "up": ["D6","F2","C6","B6"], "down": ["D6","B6","C6","F2"], "clockwise": ["","D8","",""], "antiCW": ["","D0","",""]}],
+        ["D7", {"color": Colors.ORANGE, "left": ["D7","A5","C1","E3"], "right": ["D7","E3","C1","A5"], "up": ["D7","F1","C7","B7"], "down": ["D7","B7","C7","F1"], "clockwise": ["","D5","",""], "antiCW": ["","D3","",""]}],
+        ["D8", {"color": Colors.ORANGE, "left": ["D8","A2","C0","E6"], "right": ["D8","E6","C0","A2"], "up": ["D8","F0","C8","B8"], "down": ["D8","B8","C8","F0"], "clockwise": ["","D2","",""], "antiCW": ["","D6","",""]}],
         // Front Layer
-        ["E0", {"color": Colors.GREEN, "left": ["E0","D6","A8","C2"], "right": ["","C2","",""], "up": ["","F0","",""], "down": ["","B0","",""], "clockwise": ["","E6","",""], "antiCW": ["","E2","",""]}],
-        ["E1", {"color": Colors.GREEN, "left": ["E1","D3","A7","C5"], "right": ["","C5","",""], "up": ["","F1","",""], "down": ["","B1","",""], "clockwise": ["","E3","",""], "antiCW": ["","E5","",""]}],
-        ["E2", {"color": Colors.GREEN, "left": ["E2","D0","A6","C8"], "right": ["","C8","",""], "up": ["","F2","",""], "down": ["","B2","",""], "clockwise": ["","E0","",""], "antiCW": ["","E8","",""]}],
-        ["E3", {"color": Colors.GREEN, "left": ["E3","D7","A5","C1"], "right": ["","C1","",""], "up": ["","F3","",""], "down": ["","B3","",""], "clockwise": ["","E7","",""], "antiCW": ["","E1","",""]}],
-        ["E4", {"color": Colors.GREEN, "left": ["E4","D4","A4","C4"], "right": ["","C4","",""], "up": ["","F4","",""], "down": ["","B4","",""], "clockwise": ["","E4","",""], "antiCW": ["","E4","",""]}],
-        ["E5", {"color": Colors.GREEN, "left": ["E5","D1","A3","C7"], "right": ["","C7","",""], "up": ["","F5","",""], "down": ["","B5","",""], "clockwise": ["","E1","",""], "antiCW": ["","E7","",""]}],
-        ["E6", {"color": Colors.GREEN, "left": ["E6","D8","A2","C0"], "right": ["","C0","",""], "up": ["","F6","",""], "down": ["","B6","",""], "clockwise": ["","E8","",""], "antiCW": ["","E0","",""]}],
-        ["E7", {"color": Colors.GREEN, "left": ["E7","D5","A1","C3"], "right": ["","C3","",""], "up": ["","F7","",""], "down": ["","B7","",""], "clockwise": ["","E5","",""], "antiCW": ["","E3","",""]}],
-        ["E8", {"color": Colors.GREEN, "left": ["E8","D2","A0","C6"], "right": ["","C6","",""], "up": ["","F8","",""], "down": ["","B8","",""], "clockwise": ["","E2","",""], "antiCW": ["","E6","",""]}],
+        ["E0", {"color": Colors.GREEN, "left": ["E0","D6","A8","C2"], "right": ["E0","C2","A8","D6"], "up": ["E0","F0","A0","B0"], "down": ["E0","B0","A0","F0"], "clockwise": ["","E6","",""], "antiCW": ["","E2","",""]}],
+        ["E1", {"color": Colors.GREEN, "left": ["E1","D3","A7","C5"], "right": ["E1","C5","A7","D3"], "up": ["E1","F1","A1","B1"], "down": ["E1","B1","A1","F1"], "clockwise": ["","E3","",""], "antiCW": ["","E5","",""]}],
+        ["E2", {"color": Colors.GREEN, "left": ["E2","D0","A6","C8"], "right": ["E2","C8","A6","D0"], "up": ["E2","F2","A2","B2"], "down": ["E2","B2","A2","F2"], "clockwise": ["","E0","",""], "antiCW": ["","E8","",""]}],
+        ["E3", {"color": Colors.GREEN, "left": ["E3","D7","A5","C1"], "right": ["E3","C1","A5","D7"], "up": ["E3","F3","A3","B3"], "down": ["E3","B3","A3","F3"], "clockwise": ["","E7","",""], "antiCW": ["","E1","",""]}],
+        ["E4", {"color": Colors.GREEN, "left": ["E4","D4","A4","C4"], "right": ["E4","C4","A4","D4"], "up": ["E4","F4","A4","B4"], "down": ["E4","B4","A4","F4"], "clockwise": ["","E4","",""], "antiCW": ["","E4","",""]}],
+        ["E5", {"color": Colors.GREEN, "left": ["E5","D1","A3","C7"], "right": ["E5","C7","A3","D1"], "up": ["E5","F5","A5","B5"], "down": ["E5","B5","A5","F5"], "clockwise": ["","E1","",""], "antiCW": ["","E7","",""]}],
+        ["E6", {"color": Colors.GREEN, "left": ["E6","D8","A2","C0"], "right": ["E6","C0","A2","D8"], "up": ["E6","F6","A6","B6"], "down": ["E6","B6","A6","F6"], "clockwise": ["","E8","",""], "antiCW": ["","E0","",""]}],
+        ["E7", {"color": Colors.GREEN, "left": ["E7","D5","A1","C3"], "right": ["E7","C3","A1","D5"], "up": ["E7","F7","A7","B7"], "down": ["E7","B7","A7","F7"], "clockwise": ["","E5","",""], "antiCW": ["","E3","",""]}],
+        ["E8", {"color": Colors.GREEN, "left": ["E8","D2","A0","C6"], "right": ["E8","C6","A0","D2"], "up": ["E8","F8","A8","B8"], "down": ["E8","B8","A8","F8"], "clockwise": ["","E2","",""], "antiCW": ["","E6","",""]}],
         // Bottom Layer (row-rotation edge-case)
-        ["F0", {"color": Colors.WHITE, "left": ["","D8","",""], "right": ["","C8","",""], "up": ["","A0","",""], "down": ["","E0","",""], "clockwise": ["","F6","",""], "antiCW": ["","F2","",""]}],
-        ["F1", {"color": Colors.WHITE, "left": ["","D7","",""], "right": ["","C7","",""], "up": ["","A1","",""], "down": ["","E1","",""], "clockwise": ["","F3","",""], "antiCW": ["","F5","",""]}],
-        ["F2", {"color": Colors.WHITE, "left": ["","D6","",""], "right": ["","C6","",""], "up": ["","A2","",""], "down": ["","E2","",""], "clockwise": ["","F0","",""], "antiCW": ["","F8","",""]}],
-        ["F3", {"color": Colors.WHITE, "left": ["","D5","",""], "right": ["","C5","",""], "up": ["","A3","",""], "down": ["","E3","",""], "clockwise": ["","F7","",""], "antiCW": ["","F1","",""]}],
-        ["F4", {"color": Colors.WHITE, "left": ["","D4","",""], "right": ["","C4","",""], "up": ["","A4","",""], "down": ["","E4","",""], "clockwise": ["","F4","",""], "antiCW": ["","F4","",""]}],
-        ["F5", {"color": Colors.WHITE, "left": ["","D3","",""], "right": ["","C3","",""], "up": ["","A5","",""], "down": ["","E5","",""], "clockwise": ["","F1","",""], "antiCW": ["","F7","",""]}],
-        ["F6", {"color": Colors.WHITE, "left": ["","D2","",""], "right": ["","C2","",""], "up": ["","A6","",""], "down": ["","E6","",""], "clockwise": ["","F8","",""], "antiCW": ["","F0","",""]}],
-        ["F7", {"color": Colors.WHITE, "left": ["","D1","",""], "right": ["","C1","",""], "up": ["","A7","",""], "down": ["","E7","",""], "clockwise": ["","F5","",""], "antiCW": ["","F3","",""]}],
-        ["F8", {"color": Colors.WHITE, "left": ["","D0","",""], "right": ["","C0","",""], "up": ["","A8","",""], "down": ["","E8","",""], "clockwise": ["","F2","",""], "antiCW": ["","F6","",""]}],
+        ["F0", {"color": Colors.WHITE, "left": ["F0","D8","B8","C8"], "right": ["F0","C8","B8","D8"], "up": ["F0","A0","B0","E0"], "down": ["F0","E0","B0","A0"], "clockwise": ["","F6","",""], "antiCW": ["","F2","",""]}],
+        ["F1", {"color": Colors.WHITE, "left": ["F1","D7","B7","C7"], "right": ["F1","C7","B7","D7"], "up": ["F1","A1","B1","E1"], "down": ["F1","E1","B1","A1"], "clockwise": ["","F3","",""], "antiCW": ["","F5","",""]}],
+        ["F2", {"color": Colors.WHITE, "left": ["F2","D6","B6","C6"], "right": ["F2","C6","B6","D6"], "up": ["F2","A2","B2","E2"], "down": ["F2","E2","B2","A2"], "clockwise": ["","F0","",""], "antiCW": ["","F8","",""]}],
+        ["F3", {"color": Colors.WHITE, "left": ["F3","D5","B5","C5"], "right": ["F3","C5","B5","D5"], "up": ["F3","A3","B3","E3"], "down": ["F3","E3","B3","A3"], "clockwise": ["","F7","",""], "antiCW": ["","F1","",""]}],
+        ["F4", {"color": Colors.WHITE, "left": ["F4","D4","B4","C4"], "right": ["F4","C4","B4","D4"], "up": ["F4","A4","B4","E4"], "down": ["F4","E4","B4","A4"], "clockwise": ["","F4","",""], "antiCW": ["","F4","",""]}],
+        ["F5", {"color": Colors.WHITE, "left": ["F5","D3","B3","C3"], "right": ["F5","C3","B3","D3"], "up": ["F5","A5","B5","E5"], "down": ["F5","E5","B5","A5"], "clockwise": ["","F1","",""], "antiCW": ["","F7","",""]}],
+        ["F6", {"color": Colors.WHITE, "left": ["F6","D2","B2","C2"], "right": ["F6","C2","B2","D2"], "up": ["F6","A6","B6","E6"], "down": ["F6","E6","B6","A6"], "clockwise": ["","F8","",""], "antiCW": ["","F0","",""]}],
+        ["F7", {"color": Colors.WHITE, "left": ["F7","D1","B1","C1"], "right": ["F7","C1","B1","D1"], "up": ["F7","A7","B7","E7"], "down": ["F7","E7","B7","A7"], "clockwise": ["","F5","",""], "antiCW": ["","F3","",""]}],
+        ["F8", {"color": Colors.WHITE, "left": ["F8","D0","B0","C0"], "right": ["F8","C0","B0","D0"], "up": ["F8","A8","B8","E8"], "down": ["F8","E8","B8","A8"], "clockwise": ["","F2","",""], "antiCW": ["","F6","",""]}],
     ]);
     neighborRotationMap = new Map([
         // Columns
@@ -242,8 +242,8 @@ export class RubixCube {
     // Testing Rotations functions (using another program or a physical rubix as control)
 
     // Test 1: (Rubix-test-expected-outcome.png) (starts from rubix solved-state)
-    testShiftRow() {
-        // test: front face (E), row 1, left
+    testShiftRow(testNr) {
+        // test 1: front face (E), row 1, left
         // after test expect Rubix to be:
         //                                A
         //                        [blue, blue, blue]
@@ -261,8 +261,40 @@ export class RubixCube {
         //                      [white, white, white]
         //                      [white, white, white]
         //                      [white, white, white]
-        this.rowColorShift(1, "left");
-        this.printRubix();
+        switch(testNr) {
+            case 1:
+                // Test-case A (Front)
+                this.rowColorShift(1, "left");
+                this.printRubix();
+                break;
+            case 2:
+                // Test-case B (Left)
+                this.changeFace("left")
+                this.rowColorShift(1, "left");
+                this.printRubix();
+                break;
+            case 3:
+                // Test-case C (Back)
+                this.changeFace("back")
+                this.rowColorShift(1, "left");
+                this.printRubix();
+                break;
+            case 4:
+                // Test-case D (Top)
+                this.changeFace("top")
+                this.rowColorShift(1, "left");
+                this.printRubix();
+                break;
+            case 5:
+                // Test-case E (Bottom)
+                this.changeFace("bottom")
+                this.rowColorShift(1, "left");
+                this.printRubix();
+                break;
+            default:
+                break;
+        }
+        
     }
 
     // Test 2: (Rubix-test-expected-outcome.png)
