@@ -114,7 +114,7 @@ export class RubixCube {
             neighborLayerToRotate = this.activeFace["up"];
         }
         // Bottom Row Case -> select downward neighbor
-        if (rowNr == 3){
+        if (rowNr == 3) {
             neighborLayerToRotate = this.activeFace["down"];
         }
         // Determine rotate direction
@@ -133,14 +133,24 @@ export class RubixCube {
             // these directions can be hardcoded since we're simply going around the rubix and collecting all cells
             cellsInFlux.push(...this.rubixConfig.get(cell)[direction]);
         });
+        // new implementation: in-test:
+        const x = cellsInFlux.slice(0,4); // shift-successorsList-cell-1
+        const y = cellsInFlux.slice(4,8); // shift-successorsList-cell-2
+        const z = cellsInFlux.slice(8,12); // shift-successorsList-cell-3
+
         // To change color an extra buffer-step is required
         // consider: C8(Red) becomes E2(Green) => C8(Green), now A6(Blue) also becomes C8(Green)
         // store all cells in-flux in a newcolormap and change rubixcells after all newcolors are determined
         const newColors = new Map();
-        for (let i = 0; i < cellsInFlux.length-1; i++) {
-            newColors.set(cellsInFlux[i], this.rubixConfig.get(cellsInFlux[i+1]).color);
+        for (let i = 0; i < x.length-1; i++) {
+            newColors.set(x[i], this.rubixConfig.get(x[i+1]).color);
+            newColors.set(y[i], this.rubixConfig.get(y[i+1]).color);
+            newColors.set(z[i], this.rubixConfig.get(z[i+1]).color);
         }
-        newColors.set(cellsInFlux[cellsInFlux.length-1], this.rubixConfig.get(cellsInFlux[0]).color);
+        // handle the last list-elements, last -> first.color
+        newColors.set(x[x.length-1], this.rubixConfig.get(x[0]).color);
+        newColors.set(y[y.length-1], this.rubixConfig.get(y[0]).color);
+        newColors.set(z[z.length-1], this.rubixConfig.get(z[0]).color);
         // finally change colors in the RubixCube
         for (const [cell, newColor] of newColors.entries()) {
             this.rubixConfig.get(cell).color = newColor;
@@ -159,7 +169,7 @@ export class RubixCube {
             neighborLayerToRotate = this.activeFace["left"];
         }
         // Right Column Case -> select right neighbor
-        if (colNr == 3){
+        if (colNr == 3) {
             neighborLayerToRotate = this.activeFace["right"];
         }
         // Determine rotate direction
@@ -173,27 +183,28 @@ export class RubixCube {
         // ########################################################################
         const cellsInFlux = []; // all cells that will change color
         const activeCells = this.layerRowColMap.get(this.activeFace.letter)[`col_${colNr}`];
-        cellsInFlux.push(...activeCells);
-        const upCells = []; // needed to determine the back cells (current + up + up)
+        
         activeCells.forEach((cell) => {
             // these directions can be hardcoded since we're simply going around the rubix and collecting all cells
-            upCells.push(this.rubixConfig.get(cell)["up"]); // add up cells to temp-list to access up-of-up cells (back)
-            cellsInFlux.push(this.rubixConfig.get(cell)["up"]);
-            cellsInFlux.push(this.rubixConfig.get(cell)["down"]);
+            cellsInFlux.push(...this.rubixConfig.get(cell)[direction]);
         });
-        upCells.forEach((cell) => {
-            // "up" has to stay hardcoded here we recover the back cells by going up -> up
-            cellsInFlux.push(this.rubixConfig.get(cell)["up"]);
-        });
+        const x = cellsInFlux.slice(0,4); // shift-successorsList-cell-1
+        const y = cellsInFlux.slice(4,8); // shift-successorsList-cell-2
+        const z = cellsInFlux.slice(8,12); // shift-successorsList-cell-3
+
         // To change color an extra buffer-step is required
         // consider: C8(Red) becomes E2(Green) => C8(Green), now A6(Blue) also becomes C8(Green)
         // store all cells in-flux in a newcolormap and change rubixcells after all newcolors are determined
-        console.log(cellsInFlux);
         const newColors = new Map();
-        cellsInFlux.forEach((cell) => {
-            // rubix-get-chain to get movement-neighborcolor
-            newColors.set(cell, this.rubixConfig.get(this.rubixConfig.get(cell)[direction]).color);
-        });
+        for (let i = 0; i < x.length-1; i++) {
+            newColors.set(x[i], this.rubixConfig.get(x[i+1]).color);
+            newColors.set(y[i], this.rubixConfig.get(y[i+1]).color);
+            newColors.set(z[i], this.rubixConfig.get(z[i+1]).color);
+        }
+        // handle the last list-elements, last -> first.color
+        newColors.set(x[x.length-1], this.rubixConfig.get(x[0]).color);
+        newColors.set(y[y.length-1], this.rubixConfig.get(y[0]).color);
+        newColors.set(z[z.length-1], this.rubixConfig.get(z[0]).color);
         // finally change colors in the RubixCube
         for (const [cell, newColor] of newColors.entries()) {
             this.rubixConfig.get(cell).color = newColor;
@@ -294,12 +305,11 @@ export class RubixCube {
             default:
                 break;
         }
-        
     }
 
     // Test 2: (Rubix-test-expected-outcome.png)
-    testShiftColumn() {
-        // test: after running Test 1 from layer-C shift column 3 up
+    testShiftColumn(testNr) {
+        // test 1: after running Test 1 from layer-C shift column 3 up (includes row-rotation)
         // this also should rotate E clockwise (use Layer enum to get relationship info see docs > info.txt)
         // use neighborRotationMap to determine rot-direction for neighbor(E) from above step
         // after test expect Rubix to be:
@@ -319,18 +329,41 @@ export class RubixCube {
         //                      [orange, orange, blue]
         //                      [white, white, white]
         //                      [white, white, white]
-        // testcases
-        // columns(1,2,3) for A(back),B(top),E(front=default),F(bottom) -> colors should be ok
-        // columns for C,D -> colors may not be ok -> implement bottom-layer edge-case
-        this.changeFace("back")
-        this.colColorShift(1, "up");
-        this.printRubix();
 
-
-        // base testcase:
-        // this.changeFace("left");
-        // this.colColorShift(3, "up");
-        // this.printRubix();
+        switch(testNr) {
+            case 1:
+                // Test-case 1 (Left(C) Col-3 after Front(E) Row-1) -> also tests E-rotation
+                // shift E-row1-left (to include testing neighbor layer-rotation)
+                this.rowColorShift(1, "left");
+                // move to left-face
+                this.changeFace("left")
+                // shift col-3
+                this.colColorShift(3, "up");
+                this.printRubix();
+                break;
+            case 2:
+                // Test-case 2 (Left(C) Col-1 after Front(E) Row-1) -> also tests A-rotation
+                // shift E-row1-left (to include testing neighbor layer-rotation)
+                this.rowColorShift(1, "left");
+                // move to left-face
+                this.changeFace("left")
+                // shift col-1
+                this.colColorShift(1, "up");
+                this.printRubix();
+                break;
+            case 3:
+                // Test-case 1 bottom(F) Col-3 down -> also tests D-rotation
+                // shift E-row1-left (to include testing neighbor layer-rotation)
+                this.rowColorShift(1, "left");
+                // move to bottom-face
+                this.changeFace("bottom")
+                // shift col-1
+                this.colColorShift(3, "down");
+                this.printRubix();
+                break;
+            default:
+                break;
+        }
     }
 
     // happens during Test 2
@@ -355,7 +388,4 @@ export class RubixCube {
         const letters = ["A", "B", "C", "D", "E", "F"];
         letters.forEach((letter) => this.printFace(letter));
     }
-
-
-
 }
