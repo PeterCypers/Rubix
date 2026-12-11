@@ -92,6 +92,17 @@ export class RubixCube {
         ["E", {"row_1": ["E0", "E1", "E2"], "row_2": ["E3", "E4", "E5"], "row_3": ["E6", "E7", "E8"], "col_1": ["E0", "E3", "E6"], "col_2": ["E1", "E4", "E7"], "col_3": ["E2", "E5", "E8"]}],
         ["F", {"row_1": ["F0", "F1", "F2"], "row_2": ["F3", "F4", "F5"], "row_3": ["F6", "F7", "F8"], "col_1": ["F0", "F3", "F6"], "col_2": ["F1", "F4", "F7"], "col_3": ["F2", "F5", "F8"]}],
     ]);
+    // extremely bespoke safe rotation rows for layer-rotation (least convoluted solution I could figure out)
+    safeRotationMap = new Map([
+        ["A", {"clockwise-front": {"faceName": "top", "rowNr": 1, "colNr": null, "direction": "left"}, "anti-clockwise-front": {"faceName": "top", "rowNr": 1, "colNr": null, "direction": "right"}, "clockwise-back": {"faceName": "top", "rowNr": 1, "colNr": null, "direction": "right"}, "anti-clockwise-back": {"faceName": "top", "rowNr": 1, "colNr": null, "direction": "left"}}],
+        ["B", {"clockwise-front": {"faceName": "front", "rowNr": 1, "colNr": null, "direction": "left"}, "anti-clockwise-front": {"faceName": "front", "rowNr": 1, "colNr": null, "direction": "right"}, "clockwise-back": {"faceName": "front", "rowNr": 1, "colNr": null, "direction": "right"}, "anti-clockwise-back": {"faceName": "front", "rowNr": 1, "colNr": null, "direction": "left"}}],
+        // C & D & F are edge-cases and the reason why this Map is required, and left-neighbor rotation isn't possible (C0,C1,C2 edge not connected to face-B)
+        ["C", {"clockwise-front": {"faceName": "top", "rowNr": null, "colNr": 1, "direction": "down"}, "anti-clockwise-front": {"faceName": "top", "rowNr": null, "colNr": 1, "direction": "up"}, "clockwise-back": {"faceName": "top", "rowNr": null, "colNr": 1, "direction": "up"}, "anti-clockwise-back": {"faceName": "top", "rowNr": null, "colNr": 1, "direction": "down"}}],
+        ["D", {"clockwise-front": {"faceName": "top", "rowNr": null, "colNr": 3, "direction": "up"}, "anti-clockwise-front": {"faceName": "top", "rowNr": null, "colNr": 3, "direction": "down"}, "clockwise-back": {"faceName": "top", "rowNr": null, "colNr": 3, "direction": "down"}, "anti-clockwise-back": {"faceName": "top", "rowNr": null, "colNr": 3, "direction": "up"}}],
+        ["E", {"clockwise-front": {"faceName": "top", "rowNr": 3, "colNr": null, "direction": "right"}, "anti-clockwise-front": {"faceName": "top", "rowNr": 3, "colNr": null, "direction": "left"}, "clockwise-back": {"faceName": "top", "rowNr": 3, "colNr": null, "direction": "left"}, "anti-clockwise-back": {"faceName": "top", "rowNr": 3, "colNr": null, "direction": "right"}}],
+        ["F", {"clockwise-front": {"faceName": "front", "rowNr": 3, "colNr": null, "direction": "right"}, "anti-clockwise-front": {"faceName": "front", "rowNr": 3, "colNr": null, "direction": "left"}, "clockwise-back": {"faceName": "front", "rowNr": 3, "colNr": null, "direction": "left"}, "anti-clockwise-back": {"faceName": "front", "rowNr": 3, "colNr": null, "direction": "right"}}]
+
+    ]);
     activeFace = Layers.FRONT;
 
     constructor(){
@@ -279,9 +290,52 @@ export class RubixCube {
                 break;
         }
     }
+    /**
+     * temporarily set the activeFace to currentActiveFace.left and rotate col3 up(if clockwise), down(if anti-clockwise)
+     * @param {string} rotation clockwise | anti-clockwise
+     */
+    // {"faceName": "top", "rowNr": 1, "colNr": null, "direction": "left"}
+    rotateFront(rotation){
+        const initialActiveFace = this.activeFace.name; // Remember where the player is looking to switch back to after rotation
+        const mapKey = this.activeFace.letter;
+        const objectKey = `${rotation}-front`;
+        const { faceName, rowNr, colNr, direction } = this.safeRotationMap.get(mapKey)[objectKey];
+        // temporarily move to ideal Layer
+        this.changeFace(faceName);
+        // use the ideal row|col rotation to achieve layer-rotation
+        if (rowNr) {
+            this.rowColorShift(rowNr, direction);
+        } else if (colNr) {
+            this.colColorShift(colNr, direction);
+        }
+        // return to original rubix-layer
+        this.changeFace(initialActiveFace);
+    }
+    /**
+     *
+     * @param {string} rotation clockwise | anti-clockwise
+     */
+    rotateBack(rotation) {
+        const key = `${rotation}-back`;
+        const initialActiveFace = this.activeFace.name; // Remember
+        // Important step for rotate back, we are currently at front, so the Mapkey is this.activeFace.back
+        const mapKey = this.activeFace.back;
+        const objectKey = `${rotation}-back`;
+        const { faceName, rowNr, colNr, direction } = this.safeRotationMap.get(mapKey)[objectKey];
+        // temporarily move to ideal Layer
+        this.changeFace(faceName);
+        // use the ideal row|col rotation to achieve layer-rotation
+        if (rowNr) {
+            this.rowColorShift(rowNr, direction);
+        } else if (colNr) {
+            this.colColorShift(colNr, direction);
+        }
+        // return to original rubix-layer
+        this.changeFace(initialActiveFace);
+    }
 
-    // Since Rubix wil always exist, the empty cells (colorless) can be hardcoded in the html
-    // this function will swap colors
+    // Cannot call toHTML in Rubix-functions since sometimes functions chain to other functions
+    // Best to call toHTML() in main
     toHTML() {
 
     }
@@ -412,6 +466,54 @@ export class RubixCube {
     // rotate is essentially a helperfunction for shiftRow & shiftCol (used for case rowNr or colNr in (1,3))
     testRotate() {
         // test: test front-face clockwise-rotation automatically during Test 2
+    }
+
+    // clockwise|anti-clockwise, in both cases a front-face-row rotation is needed to test rotation
+    testRotateFront(testNr) {
+        console.log(`Before rotation the current layer is: ${this.activeFace.letter}`);
+        switch(testNr) {
+            // note: this testcase should yield the same rubix-result as testShiftColumn see: docs > "Rubix-test-expected-outcome.png" 
+            case 1:
+                this.rowColorShift(1, "left");
+                this.rotateFront("clockwise");
+                this.printRubix();
+                break;
+            case 2:
+                this.rowColorShift(1, "left");
+                this.rotateFront("anti-clockwise");
+                this.printRubix();
+                break;
+            case 3:
+                // this test currently fails...
+                // expect row-1 left shifted(90°) & row 3 right-shifted(180° -> 2 turns)
+                this.rowColorShift(1, "left");
+                this.rowColorShift(3, "right");
+                console.log("changing layer to F for test 3");
+                this.changeFace("bottom");
+                this.rotateFront("clockwise");
+                this.printRubix();
+                break;
+        }
+        console.log(`After rotation the current layer is: ${this.activeFace.letter}`);
+        console.log("if before and after differ, something went wrong...");
+    }
+    // clockwise|anti-clockwise, in both cases a front-face-row rotation is needed to test rotation
+    testRotateBack(testNr){
+        console.log(`Before rotation the current layer is: ${this.activeFace.letter}`);
+        switch(testNr) {
+            case 1:
+                this.rowColorShift(1, "left");
+                this.rotateBack("clockwise");
+                this.printRubix();
+                break;
+            case 2:
+                this.rowColorShift(1, "left");
+                this.rotateBack("anti-clockwise");
+                this.printRubix();
+                break;
+        }
+        console.log(`After rotation the current layer is: ${this.activeFace.letter}`);
+        console.log("if before and after differ, something went wrong...");
     }
 
     printFace(faceLetter) {
