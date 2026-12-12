@@ -1,5 +1,9 @@
 *{
-    border: 1px solid red;
+    /* border: 1px solid red; */
+}
+
+body {
+    background-color: aliceblue;
 }
 
 main {
@@ -10,11 +14,135 @@ table {
     border-collapse: separate;
     border-spacing: 5px;
 }
+.mini-table {
+    border-spacing: 3px;
+}
 
 td {
     border: 1px solid black;
     border-radius: 5%;
     text-align: center;
-    width: 4rem;
-    height: 4rem;
+    width: 3.5rem;
+    height: 3.5rem;
+}
+
+.miniCell {
+    /* scale: 50%; */
+    width: 1rem;
+    height: 1rem;
+}
+
+#rubix-main {
+    display: flex;
+    flex-wrap: wrap;
+}
+#rubix-main > div,
+.directionButtonsGrid > div,
+.directionGrid > div {
+    border: 2px solid cornflowerblue;
+    border-collapse: collapse;
+}
+
+@media screen and (max-width: 475px) {
+    #rubix-main {
+        justify-content: center;
+    }
+}
+
+#commands {
+    /* display: grid;
+    grid-template-columns: 1fr; */
+    min-width: 230px;
+    min-height: 190px;
+}
+.directionGrid,
+.buttonsGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    text-align: center;
+}
+.buttonsGrid {
+    margin-top: 30px;
+}
+
+.directionButtonsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+#active-side {
+    min-width: 312px;
+}
+#active-side table {
+    margin: 0 auto;
+}
+
+#other-sides {
+    display: grid;
+    /* gap: 10px; */
+    padding: 10px;
+    min-width: 230px;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-areas: 
+    ". A ."
+    "C B D"
+    ". E ."
+    ". F .";
+}
+.area-A {
+    grid-area: A;
+}
+.area-B {
+    grid-area: B;
+}
+.area-C {
+    grid-area: C;
+}
+.area-D {
+    grid-area: D;
+}
+.area-E {
+    grid-area: E;
+}
+.area-F {
+    grid-area: F;
+}
+
+.arrow {
+    font-size: xx-large;
+    min-width: 32px;
+    cursor: pointer;
+}
+.arrowCell {
+    border: none;
+}
+.rotateArrow {
+    font-size: xx-large;
+    padding: 1rem;
+    cursor: pointer;
+}
+.arrow,
+.rotateArrow,
+H1 {
+    color: cornflowerblue;
+}
+.mini-table-container {
+    justify-self: center;
+    align-self: center;
+}
+
+.yellow {
+    color: goldenrod;
+}
+.red {
+    color: deeppink;
+}
+.blue {
+    color: deepskyblue;
+}
+.orange {
+    color: orange;
+}
+.green {
+    color: forestgreen;
 }

@@ -5,40 +5,226 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rubix</title>
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <!-- bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="shortcut icon" href="./img/rubix-3.png" type="image/x-icon">
 </head>
 <body>
     <main>
-        <h1>Rubix</h1>
+        <h1><span class="yellow">R</span><span class="red">u</span><span class="blue">b</span><span class="orange">i</span><span class="green">x</span></h1>
         <div id="rubix-main">
             <div id="active-side">
                 <table>
                     <tbody>
                         <!-- todo: extra td-cells with the arrows, these are important to send the col/row number to the functions (via td-id (col_<colNr>, row_<row_nr>)) -->
+                        <tr>
+                            <td style="visibility: hidden;"></td>
+                            <td class="arrowCell"><i class="fa-solid fa-down-long downarrow arrow"></i></td>
+                            <td class="arrowCell"><i class="fa-solid fa-down-long downarrow arrow"></i></td>
+                            <td class="arrowCell"><i class="fa-solid fa-down-long downarrow arrow"></i></td>
+                            <td style="visibility: hidden;"></td>
+                        </tr>
                         <tr id="mainRow_1">
+                            <td class="arrowCell"><i id="row_1_right" class="fa-solid fa-right-long rightarrow arrow"></i></td>
                             <td id="cell_0"></td>
                             <td id="cell_1"></td>
                             <td id="cell_2"></td>
+                            <td class="arrowCell"><i id="row_1_left" class="fa-solid fa-left-long leftarrow arrow"></i></td>
                         </tr>
                         <tr id="mainRow_2">
+                            <td class="arrowCell"><i id="row_2_right" class="fa-solid fa-right-long rightarrow arrow"></i></td>
                             <td id="cell_3"></td>
                             <td id="cell_4"></td>
                             <td id="cell_5"></td>
+                            <td class="arrowCell"><i id="row_2_left" class="fa-solid fa-left-long leftarrow arrow"></i></td>
                         </tr>
                         <tr id="mainRow_3">
+                            <td class="arrowCell"><i id="row_3_right" class="fa-solid fa-right-long rightarrow arrow"></i></td>
                             <td id="cell_6"></td>
                             <td id="cell_7"></td>
                             <td id="cell_8"></td>
+                            <td class="arrowCell"><i id="row_3_left" class="fa-solid fa-left-long leftarrow arrow"></i></td>
+                        </tr>
+                        <tr>
+                            <td style="visibility: hidden;"></td>
+                            <td class="arrowCell"><i id="col_1_up" class="fa-solid fa-up-long uparrow arrow"></i></td>
+                            <td class="arrowCell"><i id="col_2_up" class="fa-solid fa-up-long uparrow arrow"></i></td>
+                            <td class="arrowCell"><i id="col_3_up" class="fa-solid fa-up-long uparrow arrow"></i></td>
+                            <td style="visibility: hidden;"></td>
                         </tr>
                     </tbody>
                 </table>
-                <!-- generated elements -->
             </div>
+            <div id="commands">
+                <div class="directionGrid">
+                    <div>
+                        Front
+                    </div>
+                    <div>
+                        Back
+                    </div>
+                </div>
+                <div class="directionButtonsGrid">
+                    <div>
+                        <i id="clockwise_front" class="fa-solid fa-arrow-rotate-right rotateArrow"></i>
+                    </div>
+                    <div>
+                        <i id="anti_clockwise_front" class="fa-solid fa-arrow-rotate-left rotateArrow"></i>
+                    </div>
+                    <div>
+                        <i id="clockwise_front" class="fa-solid fa-arrow-rotate-right rotateArrow"></i>
+                    </div>
+                    <div>
+                        <i id="anti_clockwise_front" class="fa-solid fa-arrow-rotate-left rotateArrow"></i>
+                    </div>
+                </div>
+                <div class="buttonsGrid">
+                    <div class="emptySpacer">
+                        
+                    </div>
+                    <div id="shuffleContainer">
+                        <button type="button" class="btn btn-outline-primary">Shuffle</button>
+                    </div>
+                </div>
+
+            </div>
+            
             <div id="other-sides">
-                <!-- design-A: layer-tops rotated facing up / design-B: cross-shaped tablecollection (prefered) -->
-                <!-- generated elements -->
-                <!-- table.mini-table>tbody>tr*3>(td#A$@0)*3 -->
+                <div class="mini-table-container area-A">
+                    <!-- design-A: layer-tops rotated facing up / design-B: cross-shaped tablecollection (prefered) -->
+                    <!-- generated elements -->
+                    <!-- table.mini-table#A>tbody>tr*3>(td.miniCell.mini-A#A$@0)*3 --> <!-- still need to change some id's -->
+                     <table class="mini-table" id="A">
+                        <tbody>
+                            <tr>
+                                <td class="miniCell mini-A" id="A0"></td>
+                                <td class="miniCell mini-A" id="A1"></td>
+                                <td class="miniCell mini-A" id="A2"></td>
+                            </tr>
+                            <tr>
+                                <td class="miniCell mini-A" id="A3"></td>
+                                <td class="miniCell mini-A" id="A4"></td>
+                                <td class="miniCell mini-A" id="A5"></td>
+                            </tr>
+                            <tr>
+                                <td class="miniCell mini-A" id="A6"></td>
+                                <td class="miniCell mini-A" id="A7"></td>
+                                <td class="miniCell mini-A" id="A8"></td>
+                            </tr>
+                        </tbody>
+                     </table>
+                </div>
+                 <div class="mini-table-container area-C">
+                    <!-- table.mini-table#C>tbody>tr*3>(td.miniCell.mini-C#C$@0)*3 -->
+                     <table class="mini-table" id="C">
+                        <tbody>
+                            <tr>
+                                <td class="miniCell mini-C" id="C0"></td>
+                                <td class="miniCell mini-C" id="C1"></td>
+                                <td class="miniCell mini-C" id="C2"></td>
+                            </tr>
+                            <tr>
+                                <td class="miniCell mini-C" id="C3"></td>
+                                <td class="miniCell mini-C" id="C4"></td>
+                                <td class="miniCell mini-C" id="C5"></td>
+                            </tr>
+                            <tr>
+                                <td class="miniCell mini-C" id="C6"></td>
+                                <td class="miniCell mini-C" id="C7"></td>
+                                <td class="miniCell mini-C" id="C8"></td>
+                            </tr>
+                        </tbody>
+                     </table>
+                 </div>
+                 <div class="mini-table-container area-B">
+                    <!-- table.mini-table#B>tbody>tr*3>(td.miniCell.mini-B#B$@0)*3 -->
+                    <table class="mini-table" id="B">
+                        <tbody>
+                            <tr>
+                                <td class="miniCell mini-B" id="B0"></td>
+                                <td class="miniCell mini-B" id="B1"></td>
+                                <td class="miniCell mini-B" id="B2"></td>
+                            </tr>
+                            <tr>
+                                <td class="miniCell mini-B" id="B3"></td>
+                                <td class="miniCell mini-B" id="B4"></td>
+                                <td class="miniCell mini-B" id="B5"></td>
+                            </tr>
+                            <tr>
+                                <td class="miniCell mini-B" id="B6"></td>
+                                <td class="miniCell mini-B" id="B7"></td>
+                                <td class="miniCell mini-B" id="B8"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                 </div>
+                 <div class="mini-table-container area-D">
+                    <!-- table.mini-table#D>tbody>tr*3>(td.miniCell.mini-D#D$@0)*3 -->
+                    <table class="mini-table" id="D">
+                        <tbody>
+                            <tr>
+                                <td class="miniCell mini-D" id="D0"></td>
+                                <td class="miniCell mini-D" id="D1"></td>
+                                <td class="miniCell mini-D" id="D2"></td>
+                            </tr>
+                            <tr>
+                                <td class="miniCell mini-D" id="D3"></td>
+                                <td class="miniCell mini-D" id="D4"></td>
+                                <td class="miniCell mini-D" id="D5"></td>
+                            </tr>
+                            <tr>
+                                <td class="miniCell mini-D" id="D6"></td>
+                                <td class="miniCell mini-D" id="D7"></td>
+                                <td class="miniCell mini-D" id="D8"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                 </div>
+                 <div class="mini-table-container area-E">
+                    <!-- table.mini-table#E>tbody>tr*3>(td.miniCell.mini-E#E$@0)*3 -->
+                    <table class="mini-table" id="E">
+                        <tbody>
+                            <tr>
+                                <td class="miniCell mini-E" id="E0"></td>
+                                <td class="miniCell mini-E" id="E1"></td>
+                                <td class="miniCell mini-E" id="E2"></td>
+                            </tr>
+                            <tr>
+                                <td class="miniCell mini-E" id="E3"></td>
+                                <td class="miniCell mini-E" id="E4"></td>
+                                <td class="miniCell mini-E" id="E5"></td>
+                            </tr>
+                            <tr>
+                                <td class="miniCell mini-E" id="E6"></td>
+                                <td class="miniCell mini-E" id="E7"></td>
+                                <td class="miniCell mini-E" id="E8"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                 </div>
+                 <div class="mini-table-container area-F">
+                    <!-- table.mini-table#F>tbody>tr*3>(td.miniCell.mini-F#F$@0)*3 -->
+                    <table class="mini-table" id="F">
+                        <tbody>
+                            <tr>
+                                <td class="miniCell mini-F" id="F0"></td>
+                                <td class="miniCell mini-F" id="F1"></td>
+                                <td class="miniCell mini-F" id="F2"></td>
+                            </tr>
+                            <tr>
+                                <td class="miniCell mini-F" id="F3"></td>
+                                <td class="miniCell mini-F" id="F4"></td>
+                                <td class="miniCell mini-F" id="F5"></td>
+                            </tr>
+                            <tr>
+                                <td class="miniCell mini-F" id="F6"></td>
+                                <td class="miniCell mini-F" id="F7"></td>
+                                <td class="miniCell mini-F" id="F8"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                 </div>
             </div>
         </div>
         <div id="rules-container">
