@@ -12,7 +12,10 @@
 </head>
 <body>
     <main>
-        <h1><span class="yellow">R</span><span class="red">u</span><span class="blue">b</span><span class="orange">i</span><span class="green">x</span></h1>
+        <div id="titleContainer">
+            <h1 id="title"><span class="yellow">R</span><span class="red">u</span><span class="blue">b</span><span class="orange">i</span><span class="green">x</span></h1>
+            <div id="themeContainer"><img id="themeToggle" src="img/sun-icon.png" alt="light-theme-sun"></div>
+        </div>
         <div id="rubix-main">
             <div id="active-side">
                 <table>
@@ -20,9 +23,9 @@
                         <!-- todo: extra td-cells with the arrows, these are important to send the col/row number to the functions (via td-id (col_<colNr>, row_<row_nr>)) -->
                         <tr>
                             <td style="visibility: hidden;"></td>
-                            <td class="arrowCell"><i class="fa-solid fa-down-long downarrow arrow"></i></td>
-                            <td class="arrowCell"><i class="fa-solid fa-down-long downarrow arrow"></i></td>
-                            <td class="arrowCell"><i class="fa-solid fa-down-long downarrow arrow"></i></td>
+                            <td class="arrowCell"><i id="col_1_down" class="fa-solid fa-down-long downarrow arrow"></i></td>
+                            <td class="arrowCell"><i id="col_2_down" class="fa-solid fa-down-long downarrow arrow"></i></td>
+                            <td class="arrowCell"><i id="col_3_down" class="fa-solid fa-down-long downarrow arrow"></i></td>
                             <td style="visibility: hidden;"></td>
                         </tr>
                         <tr id="mainRow_1">
@@ -73,18 +76,18 @@
                         <i id="anti_clockwise_front" class="fa-solid fa-arrow-rotate-left rotateArrow"></i>
                     </div>
                     <div>
-                        <i id="clockwise_front" class="fa-solid fa-arrow-rotate-right rotateArrow"></i>
+                        <i id="clockwise_back" class="fa-solid fa-arrow-rotate-right rotateArrow"></i>
                     </div>
                     <div>
-                        <i id="anti_clockwise_front" class="fa-solid fa-arrow-rotate-left rotateArrow"></i>
+                        <i id="anti_clockwise_back" class="fa-solid fa-arrow-rotate-left rotateArrow"></i>
                     </div>
                 </div>
                 <div class="buttonsGrid">
                     <div class="emptySpacer">
-                        
+                        <button type="button" id="solve" class="btn btn-outline-primary">Solve</button>
                     </div>
                     <div id="shuffleContainer">
-                        <button type="button" class="btn btn-outline-primary">Shuffle</button>
+                        <button type="button" id="shuffleBtn" class="btn btn-outline-primary">Shuffle</button>
                     </div>
                 </div>
 

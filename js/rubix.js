@@ -109,6 +109,17 @@ export class RubixCube {
 
     }
 
+    reset() {
+        for (let i = 0; i < 9; i++) {
+            this.rubixConfig.get(`A${i}`).color = Colors.BLUE;
+            this.rubixConfig.get(`B${i}`).color = Colors.YELLOW;
+            this.rubixConfig.get(`C${i}`).color = Colors.RED;
+            this.rubixConfig.get(`D${i}`).color = Colors.ORANGE;
+            this.rubixConfig.get(`E${i}`).color = Colors.GREEN;
+            this.rubixConfig.get(`F${i}`).color = Colors.WHITE;
+        }
+    }
+
     shuffle() {
         // back: A
         // top: B
@@ -271,6 +282,26 @@ export class RubixCube {
             this.rubixConfig.get(cell).color = newColor;
         }
     }
+    // helper to sync rubix with storage
+    getColorByName(name) {
+        switch (name) {
+            case "red":
+                return Colors.RED;
+            case "blue":
+                return Colors.BLUE;
+            case "green":
+                return Colors.GREEN;
+            case "yellow":
+                return Colors.YELLOW;
+            case "orange":
+                return Colors.ORANGE;
+            case "white":
+                return Colors.WHITE;
+            default:
+                break;
+        }
+    }
+
     // Player Action Functions
     changeFace(newFace) {
         switch (newFace) {
@@ -334,14 +365,42 @@ export class RubixCube {
         this.changeFace(initialActiveFace);
     }
 
-    // Cannot call toHTML in Rubix-functions since sometimes functions chain to other functions
-    // Best to call toHTML() in main
-    toHTML() {
+    // some functions use other functions, toHTML is handled in main
+    // various movements need to be made without letting the viewer see the changes (ex. face-change for front/back rotation)
+    toHTML() {}
 
+    // I need selectedFace & mini-tables cellcolors
+    /**
+     * used to set the rubixMap & face to reflect data in storage
+     * colorstrings need to be converted to Colors before saving to rubixMap
+     * 
+     * @param {Map<string,string>} miniTablesColorMap cellName(eg.E0) -> colorName("green")
+     */
+    syncRubixToStorage(miniTablesColorMap, selectedFace) {
+        // set active rubix layer to the layer from storage
+        this.changeFace(selectedFace);
+        // set every cell's Color to the color from storage
+        // example key - value => "A0": "blue"
+        for (const [key, value] of miniTablesColorMap.entries()) {
+            this.rubixConfig.get(key).color = this.getColorByName(value);
+        }
     }
-    // player-actions: select face(changeFace) / rowShift(left/right) / colShift(up/down) / rotateFace(clock/anti) / rotateOppositeFace(clock/anti)
 
-    // TODO: tohtml functions
+    getCurrentFaceColorMap(){
+        const colorMap = new Map();
+        for (let i = 0; i < 9; i++) {
+            colorMap.set(`cell_${i}`, this.rubixConfig.get(`${this.activeFace.letter}${i}`)["color"]);
+        }
+        return colorMap;
+    }
+
+    getAllColorMap(){
+        const colorMap = new Map();
+        for (const [key, value] of this.rubixConfig.entries()) {
+            colorMap.set(key, value.color);
+        }
+        return colorMap;
+    }
 
     // ---------------------------------------------------------------------------------------------------------------------
     // --------------- TESTING ---------------------------------------------------------------------------------------------

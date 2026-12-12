@@ -1,6 +1,134 @@
 import { Colors } from "./rubixColors.js";
 import { RubixCube } from "./rubix.js";
 
+const STORAGE = localStorage;
+const STORAGE_COLOR_KEY = "rubix_colors";
+const STORAGE_THEME_KEY = "rubix_theme"; // dark | light(default)
+const MINI_TABLES = document.getElementsByClassName("mini-table");
+const FACE_MAP = new Map([
+  ["A", "back"],
+  ["B", "top"],
+  ["C", "left"],
+  ["D", "right"],
+  ["E", "front"],
+  ["F", "bottom"]
+]);
+const THEME_TOGGLE_BTN = document.getElementById("themeToggle");
+const THEME_ICON_URL = {
+  light: "sun-icon.png",
+  dark: "moon-icon.png "
+}
+const SHUFFLE_BTN = document.getElementById("shuffleBtn");
+const SOLVE_BTN = document.getElementById("solve"); // onclick = reset the rubix to a solved position & savetostorage
+const ROW_1_LEFT = document.getElementById("row_1_left");
+const ARROW_ID_LIST = ["col_1_down", "col_2_down", "col_3_down", 
+                        "col_1_up", "col_2_up", "col_3_up",
+                        "row_1_right", "row_2_right", "row_3_right",
+                        "row_1_left", "row_2_left", "row_3_left"];
+const FRONT_CLOCKWISE_BTN = document.getElementById("clockwise_front");
+const FRONT_ANTI_BTN = document.getElementById("anti_clockwise_front");
+const BACK_CLOCKWISE_BTN = document.getElementById("clockwise_back");
+const BACK_ANTI_BTN = document.getElementById("anti_clockwise_back");
+
+// happens once to set the default-rubix to storage
+function initStorage(rubix) {
+  toStorage(rubix);
+  STORAGE.setItem(STORAGE_THEME_KEY, "light");
+}
+
+// on webpage load
+function getRubixFromStorage(rubix){
+  const theme = STORAGE.getItem(STORAGE_THEME_KEY);
+  const storageObject = JSON.parse(STORAGE.getItem(STORAGE_COLOR_KEY));
+  const { miniRubixColors, selectedLayer } = storageObject;
+  const colorMap = new Map();
+  for (let i = 0; i < miniRubixColors.length; i++) {
+    const cell = miniRubixColors[i][0];
+    const color = miniRubixColors[i][1].name;
+    colorMap.set(cell, color);
+  }
+  rubix.syncRubixToStorage(colorMap, selectedLayer);
+  rubixToHTML(rubix);
+  // get theme & set theme-toggle checkbox based on light|dark
+  // get main-grid-colors from storage 
+  // get mini-grids-colors from storage
+  // set all the colors in the tables
+  // Don't forget: syncRubixToStorage
+  setTheme(theme);
+}
+
+// set current colors in storage
+function toStorage(rubix){
+  const mainColorMap = rubix.getCurrentFaceColorMap();
+  const miniColorMap = rubix.getAllColorMap();
+  const colorObject = {
+    "bigRubixColors": [...mainColorMap], // JSON.stringify can't handle Map(), so turn into an array of key-values
+    "miniRubixColors": [...miniColorMap],
+    "selectedLayer": rubix.activeFace.name
+  };
+  STORAGE.setItem(STORAGE_COLOR_KEY, JSON.stringify(colorObject));
+}
+
+/**
+ * 
+ * @param {string} theme "light" | "dark"
+ */
+function setTheme(theme){
+  if (theme == "light") {
+    document.getElementsByTagName("body")[0].classList.remove("darkmode");
+    document.getElementsByTagName("body")[0].classList.add("lightmode");
+    THEME_TOGGLE_BTN.setAttribute("src", `img/${THEME_ICON_URL.light}`);
+    THEME_TOGGLE_BTN.setAttribute("alt", "light-theme-sun");
+    THEME_TOGGLE_BTN.classList.add("light");
+    THEME_TOGGLE_BTN.classList.remove("dark");
+  } else {
+    document.getElementsByTagName("body")[0].classList.remove("lightmode");
+    document.getElementsByTagName("body")[0].classList.add("darkmode");
+    THEME_TOGGLE_BTN.setAttribute("src", `img/${THEME_ICON_URL.dark}`);
+    THEME_TOGGLE_BTN.setAttribute("alt", "dark-theme-moon");
+    THEME_TOGGLE_BTN.classList.add("dark");
+    THEME_TOGGLE_BTN.classList.add("light");
+  }
+  STORAGE.setItem(STORAGE_THEME_KEY, theme);
+}
+
+function bigRubixToHTML(rubix) {
+  const colorMap = rubix.getCurrentFaceColorMap();
+  // console.log(colorMap);
+  for (let i = 0; i < 9; i++) {
+    const cell = document.getElementById(`cell_${i}`);
+    const color = colorMap.get(`cell_${i}`)["hex"];
+    cell.style.backgroundColor = color;
+  }
+}
+
+function miniRubixToHTML(rubix) {
+  const colorMap = rubix.getAllColorMap();
+  for (const [key, value] of colorMap.entries()) {
+    const cell = document.getElementById(`${key}`);
+    const color = value["hex"];
+    cell.style.backgroundColor = color;
+  }
+}
+// ###############################################
+// TODO: There are 3 edgecases in the player-view
+// issue visualisation: case clicked col-1-left
+//       C
+// red red green
+// red red green
+// red red green
+// 
+// behavior is correct, but the view is confusing, the player moves row-1 left, but sees col-3 change
+// active-face has to be bespoke-rotated dependant on the 3 edge-case-faces(C,D,A)
+// bigRubixToHTML needs to handle the 3 edgecases (E,D -> 90°, A -> 180°)
+// run the program, select C and click col-1-left a few times to see the issue
+// ###############################################
+function rubixToHTML(rubix){
+  bigRubixToHTML(rubix);
+  miniRubixToHTML(rubix);
+}
+
+
 function testRubix(rubix) {
   // rubix.testShiftRow(1);
   // rubix.testShiftColumn(1);
@@ -13,7 +141,78 @@ function testRubix(rubix) {
 
 function init() {
   const rubix = new RubixCube();
-
+  if (!STORAGE.getItem(STORAGE_COLOR_KEY) || !STORAGE.getItem(STORAGE_THEME_KEY)){
+    initStorage(rubix);
+  }
+  getRubixFromStorage(rubix);
+  // loop over the tables, can't use 'this' in arrow-functions
+  // however the element-ID is needed for onclick handling
+  for (let i = 0; i < MINI_TABLES.length; i++) {
+    MINI_TABLES[i].onclick = function (event) {
+      rubix.changeFace(FACE_MAP.get(event.currentTarget.id));
+      toStorage(rubix);
+      rubixToHTML(rubix);
+    }
+  }
+  THEME_TOGGLE_BTN.onclick = function (event)  {
+    const currentTheme = event.target.alt.slice(0,5);
+    if (currentTheme == "light"){
+      setTheme("dark");
+    } else {
+      setTheme("light");
+    }
+  }
+  SOLVE_BTN.onclick = () => {
+    rubix.reset();
+    toStorage(rubix);
+    rubixToHTML(rubix);
+  }
+  SHUFFLE_BTN.onclick = () => {
+    rubix.shuffle();
+    toStorage(rubix);
+    rubixToHTML(rubix);
+  }
+  // set all arrows onclick
+  for (let i = 0; i < ARROW_ID_LIST.length; i++) {
+    const id = ARROW_ID_LIST[i];
+    const [rowOrCol, numberString, direction] = id.split("_");
+    const arrow = document.getElementById(id);
+    arrow.onclick = () => {
+      if (rowOrCol == "row") {
+        rubix.rowColorShift(Number(numberString), direction);
+      }
+      if (rowOrCol == "col"){
+        rubix.colColorShift(Number(numberString), direction);
+      }
+      toStorage(rubix);
+      rubixToHTML(rubix);
+    }
+  }
+  FRONT_CLOCKWISE_BTN.onclick = () => {
+    rubix.rotateFront("clockwise");
+    toStorage(rubix);
+    rubixToHTML(rubix);
+  };
+  FRONT_ANTI_BTN.onclick = () => { 
+    rubix.rotateFront("anti-clockwise");
+    toStorage(rubix);
+    rubixToHTML(rubix);
+  };
+  BACK_CLOCKWISE_BTN.onclick = () => { 
+    rubix.rotateBack("clockwise");
+    toStorage(rubix);
+    rubixToHTML(rubix);
+  };
+  BACK_ANTI_BTN.onclick = () => { 
+    rubix.rotateBack("anti-clockwise");
+    toStorage(rubix);
+    rubixToHTML(rubix);
+  };
+  // ROW_1_LEFT.onclick = () => {
+  //   rubix.rowColorShift(1, "left");
+  //   toStorage(rubix);
+  //   rubixToHTML(rubix);
+  // }
 }
 
 window.onload = init;

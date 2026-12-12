@@ -1,9 +1,39 @@
-*{
-    /* border: 1px solid red; */
-}
-
 body {
     background-color: aliceblue;
+}
+.lightmode {
+    background-color: aliceblue;
+}
+/* just for the body */
+.darkmode {
+    background-color: navy;
+}
+
+#themeToggle{
+    cursor: pointer;
+}
+
+img.dark {
+    /* suggested by Claude */
+    /* turns the black img white for dark-mode */
+    filter: invert(1);
+}
+
+h1#title{
+    display: inline-block;
+}
+
+#titleContainer{
+    display: flex;
+    justify-content: space-between;
+    margin-right: 2rem;
+}
+
+#themeContainer {
+    align-content: center;
+}
+#themeContainer > img {
+    width: 30px;
 }
 
 main {
@@ -16,10 +46,11 @@ table {
 }
 .mini-table {
     border-spacing: 3px;
+    cursor: pointer;
 }
 
 td {
-    border: 1px solid black;
+    border: 1.5px solid cornflowerblue;
     border-radius: 5%;
     text-align: center;
     width: 3.5rem;
@@ -36,11 +67,36 @@ td {
     display: flex;
     flex-wrap: wrap;
 }
+
+#rubix-main > div {
+    background-color: lavender;
+}
+
 #rubix-main > div,
 .directionButtonsGrid > div,
 .directionGrid > div {
     border: 2px solid cornflowerblue;
     border-collapse: collapse;
+    border-radius: 10px;
+}
+.directionButtonsGrid,
+.directionGrid {
+    padding: 5px;
+}
+
+.directionButtonsGrid > div:nth-child(3),
+.directionGrid > div:nth-child(2) {
+    margin-left: 5px;
+}
+.directionButtonsGrid > div:nth-child(2),
+.directionButtonsGrid > div:nth-child(4) {
+    margin-left: 1px;
+}
+
+
+.directionButtonsGrid > div,
+.directionGrid > div {
+    background-color: #f1f2f3;;
 }
 
 @media screen and (max-width: 475px) {
@@ -49,17 +105,23 @@ td {
     }
 }
 
+@media screen and (min-width: 750px) {
+    /* TODO: scale everything up for large screens */
+}
+
 #commands {
     /* display: grid;
     grid-template-columns: 1fr; */
-    min-width: 230px;
-    min-height: 190px;
+    min-width: 295px;
+    min-height: 195px;
 }
 .directionGrid,
 .buttonsGrid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     text-align: center;
+    color: cornflowerblue;
+    font-weight: bold;
 }
 .buttonsGrid {
     margin-top: 30px;
@@ -145,4 +207,16 @@ H1 {
 }
 .green {
     color: forestgreen;
+}
+button {
+    border: 2px solid cornflowerblue;
+    color: cornflowerblue;
+}
+button:active,
+.arrow:active,
+.rotateArrow:active {
+    opacity: 70%;
+}
+button#solve {
+    visibility: hidden;
 }
