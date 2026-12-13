@@ -34,16 +34,20 @@ const HINT_SELECT = document.getElementById("hintSelect");
 const SHUFFLE_WARNING = "Shuffle Rubix, are you sure?";
 const SOLVE_WARNING = "🎉 You found the hidden solution!! 🎉\nSolve Rubix ❓";
 const TIP_TEXTS = [
-  "Tip 1 Text",
-  "Tip 2 Text",
-  "Tip 3 Text",
-  "Tip 4 Text",
-  "Tip 5 Text",
-  "Tip 6 Text",
-  "Tip 7 Text",
-  "Tip 8 Text",
-  "Tip 9 Text"
+  "Daisy -> Yellow with 4 white neighbors (petals)",
+  "T-step, bottom-layer = white",
+  "White corners",
+  `Middle layer, <strong>L</strong><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i> <strong>R</strong><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i>, then return white corner.`,
+  `Yellow cross: <strong>F</strong>(<i class="fa-solid fa-angles-right"></i>) <strong>U</strong>(<i class="fa-solid fa-left-long"></i>) <strong>R</strong>(<i class="fa-solid fa-up-long"></i>) <strong>U'</strong>(<i class="fa-solid fa-right-long"></i>) <strong>R'</strong>(<i class="fa-solid fa-down-long"></i>) <strong>F'</strong>(<i class="fa-solid fa-angles-left"></i>)`,
+  `Yellow Top & Fun Move (column 3, row 1): <br> <i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i>`,
+  `Top corners: <strong>R' F R' B2 R F' R' B2 R2</strong>`,
+  `TODO`
 ];
+const MAIN_FACE_EDGECASE_REMAPPINGS = new Map([
+  ["left", {0: 6, 1: 3, 2: 0, 3: 7, 4: 4, 5: 1, 6: 8, 7: 5, 8: 2}],
+  ["right", {0: 2, 1: 5, 2: 8, 3: 1, 4: 4, 5: 7, 6: 0, 7: 3, 8: 6}],
+  ["back", {0: 8, 1: 7, 2: 6, 3: 5, 4: 4, 5: 3, 6: 2, 7: 1, 8: 0}]
+]);
 // happens once to set the default-rubix to storage
 function initStorage(rubix) {
   toStorage(rubix);
@@ -106,11 +110,27 @@ function setTheme(theme){
   STORAGE.setItem(STORAGE_THEME_KEY, theme);
 }
 
+// now handles the 3 edgecases mentioned at rubixToHTML()
 function bigRubixToHTML(rubix) {
+  const layer = rubix.activeFace.name; // edgecase: "left"(-90°)|"back"(180°)|"right"(90°)
   const colorMap = rubix.getCurrentFaceColorMap();
+  let cell;
   // console.log(colorMap);
   for (let i = 0; i < 9; i++) {
-    const cell = document.getElementById(`cell_${i}`);
+    switch(layer){
+      case "left":
+        cell = document.getElementById(`cell_${MAIN_FACE_EDGECASE_REMAPPINGS.get("left")[i]}`);
+        break;
+      case "right":
+        cell = document.getElementById(`cell_${MAIN_FACE_EDGECASE_REMAPPINGS.get("right")[i]}`);
+        break;
+      case "back":
+        cell = document.getElementById(`cell_${MAIN_FACE_EDGECASE_REMAPPINGS.get("back")[i]}`);
+        break;
+      default: 
+        cell = document.getElementById(`cell_${i}`);
+        break;
+    }
     const color = colorMap.get(`cell_${i}`)["hex"];
     cell.style.backgroundColor = color;
   }
@@ -125,7 +145,7 @@ function miniRubixToHTML(rubix) {
   }
 }
 // ###############################################
-// TODO: There are 3 edgecases in the player-view
+// There are 3 edgecases in the player-view
 // issue visualisation: case clicked col-1-left
 //       C
 // red red green
@@ -243,13 +263,8 @@ function init() {
   HINT_SELECT.addEventListener("change", (event) => {
     console.log(event.target.value);
     const tipIndex = event.target.value -1;
-    document.getElementById("rubixHints").innerText = TIP_TEXTS[tipIndex];
+    document.getElementById("rubixHints").innerHTML = TIP_TEXTS[tipIndex];
   });
-  // ROW_1_LEFT.onclick = () => {
-  //   rubix.rowColorShift(1, "left");
-  //   toStorage(rubix);
-  //   rubixToHTML(rubix);
-  // }
 }
 
 window.onload = init;

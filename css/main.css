@@ -9,14 +9,14 @@
 }
 
 body {
-    background-color: aliceblue;
+    background-color: var(--lightmode-page-bgc);
 }
 .lightmode {
-    background-color: aliceblue;
+    background-color: var(--lightmode-page-bgc);
 }
 /* just for the body */
 .darkmode {
-    background-color: navy;
+    background-color: var(--darkmode-page-bgc);
 }
 
 #themeToggle{
@@ -80,13 +80,13 @@ td {
 }
 
 #rubix-main > div {
-    background-color: lavender;
+    background-color: var(--large-tile-color);
 }
 
 #rubix-main > div,
 .directionButtonsGrid > div,
 .directionGrid > div {
-    border: 2px solid cornflowerblue;
+    border: 2px solid var(--details-color);
     border-collapse: collapse;
     border-radius: 10px;
 }
@@ -138,7 +138,7 @@ td {
     display: grid;
     grid-template-columns: 1fr 1fr;
     text-align: center;
-    color: cornflowerblue;
+    color: var(--details-color);
     font-weight: bold;
 }
 .buttonsGrid {
@@ -208,7 +208,7 @@ td {
 .arrow,
 .rotateArrow,
 H1 {
-    color: cornflowerblue;
+    color: var(--details-color);
 }
 .mini-table-container {
     justify-self: center;
@@ -231,8 +231,8 @@ H1 {
     color: forestgreen;
 }
 button {
-    border: 2px solid cornflowerblue;
-    color: cornflowerblue;
+    border: 2px solid var(--details-color);
+    color: var(--details-color);
 }
 button:active,
 .arrow:active,
@@ -269,4 +269,7 @@ button#solve {
 }
 .hidden {
     display: none;
+}
+#rubixHints {
+    color: var(--details-color);
 }
