@@ -29,7 +29,21 @@ const FRONT_CLOCKWISE_BTN = document.getElementById("clockwise_front");
 const FRONT_ANTI_BTN = document.getElementById("anti_clockwise_front");
 const BACK_CLOCKWISE_BTN = document.getElementById("clockwise_back");
 const BACK_ANTI_BTN = document.getElementById("anti_clockwise_back");
-
+const HINT_TOGGLE_CB = document.getElementById("hintcb");
+const HINT_SELECT = document.getElementById("hintSelect");
+const SHUFFLE_WARNING = "Shuffle Rubix, are you sure?";
+const SOLVE_WARNING = "🎉 You found the hidden solution!! 🎉\nSolve Rubix ❓";
+const TIP_TEXTS = [
+  "Tip 1 Text",
+  "Tip 2 Text",
+  "Tip 3 Text",
+  "Tip 4 Text",
+  "Tip 5 Text",
+  "Tip 6 Text",
+  "Tip 7 Text",
+  "Tip 8 Text",
+  "Tip 9 Text"
+];
 // happens once to set the default-rubix to storage
 function initStorage(rubix) {
   toStorage(rubix);
@@ -163,14 +177,18 @@ function init() {
     }
   }
   SOLVE_BTN.onclick = () => {
-    rubix.reset();
-    toStorage(rubix);
-    rubixToHTML(rubix);
+    if(confirm(SOLVE_WARNING)) {
+      rubix.reset();
+      toStorage(rubix);
+      rubixToHTML(rubix);
+    }
   }
   SHUFFLE_BTN.onclick = () => {
-    rubix.shuffle();
-    toStorage(rubix);
-    rubixToHTML(rubix);
+    if (confirm(SHUFFLE_WARNING)){
+      rubix.shuffle();
+      toStorage(rubix);
+      rubixToHTML(rubix);
+    }
   }
   // set all arrows onclick
   for (let i = 0; i < ARROW_ID_LIST.length; i++) {
@@ -208,6 +226,25 @@ function init() {
     toStorage(rubix);
     rubixToHTML(rubix);
   };
+  HINT_TOGGLE_CB.onchange = function (event) {
+    console.log(event.target.checked);
+  }
+  // better habbits, suggestion via Claude:
+  HINT_TOGGLE_CB.addEventListener("change", (event) => {
+    // rubixHintsContainer selectContainer
+    if (event.target.checked) {
+      document.getElementById("rubixHintsContainer").classList.remove("hidden");
+      document.getElementById("selectContainer").classList.remove("hidden");
+    } else {
+      document.getElementById("rubixHintsContainer").classList.add("hidden");
+      document.getElementById("selectContainer").classList.add("hidden");
+    }
+  });
+  HINT_SELECT.addEventListener("change", (event) => {
+    console.log(event.target.value);
+    const tipIndex = event.target.value -1;
+    document.getElementById("rubixHints").innerText = TIP_TEXTS[tipIndex];
+  });
   // ROW_1_LEFT.onclick = () => {
   //   rubix.rowColorShift(1, "left");
   //   toStorage(rubix);

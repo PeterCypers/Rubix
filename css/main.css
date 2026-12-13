@@ -1,3 +1,13 @@
+:root {
+    /* bebab-case naming convention */
+    --darkmode-page-bgc: navy;
+    --lightmode-page-bgc: aliceblue;
+    --large-tile-color: lavender;
+    --small-tile-color: rgb(241, 242, 243);
+    --details-color: cornflowerblue;
+    --select-opt-border-shadow: rgba(100, 149, 237, .25);
+}
+
 body {
     background-color: aliceblue;
 }
@@ -21,6 +31,7 @@ img.dark {
 
 h1#title{
     display: inline-block;
+    padding-left: 5px;
 }
 
 #titleContainer{
@@ -50,7 +61,7 @@ table {
 }
 
 td {
-    border: 1.5px solid cornflowerblue;
+    border: 1.5px solid var(--details-color);
     border-radius: 5%;
     text-align: center;
     width: 3.5rem;
@@ -96,7 +107,7 @@ td {
 
 .directionButtonsGrid > div,
 .directionGrid > div {
-    background-color: #f1f2f3;;
+    background-color: var(--small-tile-color);
 }
 
 @media screen and (max-width: 475px) {
@@ -109,11 +120,18 @@ td {
     /* TODO: scale everything up for large screens */
 }
 
+@media screen and (max-width: 345px) {
+    main {
+        margin-left: 2px;
+    }
+}
+
 #commands {
     /* display: grid;
     grid-template-columns: 1fr; */
     min-width: 295px;
     min-height: 195px;
+    max-width: calc(3.5rem * 5 + 30px);
 }
 .directionGrid,
 .buttonsGrid {
@@ -124,7 +142,11 @@ td {
     font-weight: bold;
 }
 .buttonsGrid {
-    margin-top: 30px;
+    margin-top: 20px;
+}
+#shuffleContainer {
+    align-content: center;
+
 }
 
 .directionButtonsGrid {
@@ -218,5 +240,33 @@ button:active,
     opacity: 70%;
 }
 button#solve {
-    visibility: hidden;
+    max-height: 30px;
+    opacity: 0%;
+}
+#rubixHintsContainer {
+    padding: 10px;
+}
+.rubixHintsSelectContainer > div {
+    text-align: left;
+}
+.rubixHintsSelectContainer label {
+    margin-left: 10px;
+}
+/* opt-select styling in colab with Claude */
+#selectContainer {
+    align-content: center;
+    margin-top: 10px;
+}
+#hintSelect {
+    border: 2px solid var(--details-color);
+    border-radius: 10%;
+    color: var(--details-color);
+}
+#hintSelect:focus {
+    border-color: var(--details-color);
+    box-shadow: 0 0 0 .25rem var(--select-opt-border-shadow);
+    outline: 0;
+}
+.hidden {
+    display: none;
 }

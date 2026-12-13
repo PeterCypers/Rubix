@@ -6,9 +6,9 @@
     <title>Rubix</title>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="shortcut icon" href="./img/rubix-3.png" type="image/x-icon">
     <!-- bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
-    <link rel="shortcut icon" href="./img/rubix-3.png" type="image/x-icon">
 </head>
 <body>
     <main>
@@ -83,12 +83,34 @@
                     </div>
                 </div>
                 <div class="buttonsGrid">
-                    <div class="emptySpacer">
-                        <button type="button" id="solve" class="btn btn-outline-primary">Solve</button>
+                    <div class="rubixHintsSelectContainer">
+                        <div id="checkboxContainer">
+                            <label for="hintcb">Show steps?</label>
+                            <input type="checkbox" name="hintcb" id="hintcb">
+                        </div>
+                        <div class="hidden" id="selectContainer">
+                            <label for="hintSelect">Step:</label>&nbsp;
+                            <select name="hintSelect" id="hintSelect">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                            </select>
+                        </div>
+
                     </div>
                     <div id="shuffleContainer">
                         <button type="button" id="shuffleBtn" class="btn btn-outline-primary">Shuffle</button>
                     </div>
+                </div>
+                <div class="hidden" id="rubixHintsContainer">
+                    <p id="rubixHints">Default Tip: reminder: set this to tip for Nr 1</p>
+                    <a href="./videopage.html">video</a>
                 </div>
 
             </div>
@@ -229,6 +251,7 @@
                     </table>
                  </div>
             </div>
+            <button type="button" id="solve" class="btn btn-outline-primary">Solve</button>
         </div>
         <div id="rules-container">
             <div id="rules-1">
