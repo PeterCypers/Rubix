@@ -114,6 +114,9 @@ td {
     #rubix-main {
         justify-content: center;
     }
+    main {
+        margin-left: 2px;
+    }
 }
 
 @media screen and (min-width: 750px) {
