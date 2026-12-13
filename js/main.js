@@ -38,7 +38,7 @@ const TIP_TEXTS = [
   "T-step, bottom-layer = white",
   "White corners",
   `Middle layer, <strong>L</strong><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i> <strong>R</strong><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i>, then return white corner.`,
-  `Yellow cross: <strong>F</strong>(<i class="fa-solid fa-angles-right"></i>) <strong>U</strong>(<i class="fa-solid fa-left-long"></i>) <strong>R</strong>(<i class="fa-solid fa-up-long"></i>) <strong>U'</strong>(<i class="fa-solid fa-right-long"></i>) <strong>R'</strong>(<i class="fa-solid fa-down-long"></i>) <strong>F'</strong>(<i class="fa-solid fa-angles-left"></i>)`,
+  `Yellow cross: <strong>F</strong>(<i class="fa-solid fa-share"></i>) <strong>U</strong>(<i class="fa-solid fa-left-long"></i>) <strong>R</strong>(<i class="fa-solid fa-up-long"></i>) <strong>U'</strong>(<i class="fa-solid fa-right-long"></i>) <strong>R'</strong>(<i class="fa-solid fa-down-long"></i>) <strong>F'</strong>(<i class="fa-solid fa-reply"></i>)`,
   `Yellow Top & Fun Move (column 3, row 1): <br> <i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i>`,
   `Top corners: <strong>R' F R' B2 R F' R' B2 R2</strong>`,
   `TODO`
