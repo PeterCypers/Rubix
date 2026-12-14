@@ -19,6 +19,98 @@
             </div>
             <iframe width="560" height="315" src="https://www.youtube.com/embed/WyUcsqC3Jg4?si=AYNnbo08zbqUOVgC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
+            <section class="rubixSteps">
+                <h2>Step 1: The Daisy</h2>
+                <h3>Explanation:</h3>
+                <p>For every step, we consider yellow to be on top and white to be on the bottom. Have 1 yellow cell in the center, on top, and bring 4 white cells so the yellow cell has white cells in all 4 cardinal directions.</p>
+                <h3>Special cases: /</h3>
+                <h3>Moves: /</h3>
+                <h2>Step 2: The Easy (bottom edges)</h2>
+                <h3>Explanation:</h3>
+                <p>The edge-color of every daisy petal searches it's center, example: white + blue petal <i class="fa-solid fa-right-long"></i> rotate the top layer until blue is next to another blue cell. Then rotate the side with the petal and the 2 matching cells down to the bottom layer. Repeat for all petals, and you should end up with a <strong>WHITE CROSS</strong> on the bottom and all sides wearing <strong>socks</strong>.</p>
+                <h3>Special cases: /</h3>
+                <h3>Moves: /</h3>
+                <h2>Step 3: The 123 Move (bottom layer)</h2>
+                <h3>Explanation:</h3>
+                <p>Next we want to move the other white squares to the bottom, but in a very specific way. We're looking for white cells on one of the side-layers that border the top-layer (they'll be in the corners), we're not so interested in white cells in other positions now. So starting with white cells on the side-layers, rotate the top so the white cell's edge-color <strong>finds it's center</strong> <i class="fa-solid fa-right-long"></i> like in step 2, but this time 2 <strong>diagonal</strong> colors are matching. Look at the side with the white cell just around the top left|right corner and do the <strong>123-move</strong> to move the <strong>white corners</strong> to the bottom layer. The side of the cube the white cell is on, that's the hand you have to turn with. R(R U R') or L(L' U' L).</p>
+                <h3>Special cases:</h3>
+                <p>No white pieces on the sides, but on the top layer instead. Position the white cell directly above one of the unsolved bottom layer cells, then do the<strong> 1223 move</strong> instead of the 123 move. With the bottom layer at the bottom, top at the top and the white cell that needs moving on either the bottom left or right corner (whichever hand you want to turn with). R(R U U R') or L(L' U' U' L). This will put the white cell in a position we know how to solve using the 123-move.</p>
+                <h3>Moves: 123-move: <span class="borderSpan">L<i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i></span> <span class="borderSpan">R<i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i></span> 1223-move: <span class="borderSpan">L<i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i></span> <span class="borderSpan">R<i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i></span></h3>
+                <h2>Step 4: The Middle Layer</h2>
+                <h3>Explanation:</h3>
+                <p></p>
+                <h3>Special cases:</h3>
+                <h3>Moves:</h3>
+                <h2>Step 5: The FURU'R'F' Move (yellow cross)</h2>
+                <h3>Explanation:</h3>
+                <table>
+                    <tr>
+                        <th>Abreviation</th>
+                        <th>Move</th>
+                    </tr>
+                    <tr>
+                        <td><strong>F:</strong></td>
+                        <td>Front layer <i class="fa-solid fa-right-long"></i> Clockwise</td>
+                    </tr>
+                    <tr>
+                        <td><strong>U:</strong></td>
+                        <td>Up (top layer) <i class="fa-solid fa-right-long"></i> Clockwise</td>
+                    </tr>
+                    <tr>
+                        <td><strong>R:</strong></td>
+                        <td>Right layer <i class="fa-solid fa-right-long"></i> Clockwise</td>
+                    </tr>
+                    <tr>
+                        <td><strong>U':</strong></td>
+                        <td>Up Anti-Clockwise</td>
+                    </tr>
+                    <tr>
+                        <td><strong>R':</strong></td>
+                        <td>Right Anti-Clockwise</td>
+                    </tr>
+                    <tr>
+                        <td><strong>F':</strong></td>
+                        <td>Front Anti-Clockwise</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><strong>Other Layers</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>D:</strong></td>
+                        <td>Down (bottom layer) <i class="fa-solid fa-right-long"></i> Clockwise</td>
+                    </tr>
+                    <tr>
+                        <td><strong>D':</strong></td>
+                        <td>Down <i class="fa-solid fa-right-long"></i> Anti-Clockwise</td>
+                    </tr>
+                    <tr>
+                        <td><strong>L:</strong></td>
+                        <td>Left <i class="fa-solid fa-right-long"></i> Clockwise</td>
+                    </tr>
+                    <tr>
+                        <td><strong>L':</strong></td>
+                        <td>Left <i class="fa-solid fa-right-long"></i> Anti-Clockwise</td>
+                    </tr>
+                </table>
+                <p></p>
+                <h3>Special cases:</h3>
+                <h3>Moves:</h3>
+                <h2>Step 6: The Fun Move (top layer)</h2>
+                <h3>Explanation:</h3>
+                <p></p>
+                <h3>Special cases:</h3>
+                <h3>Moves:</h3>
+                <h2>Step 7</h2>
+                <h3>Explanation:</h3>
+                <p></p>
+                <h3>Special cases:</h3>
+                <h3>Moves:</h3>
+                <h2>Step 8</h2>
+                <h3>Explanation:</h3>
+                <p></p>
+                <h3>Special cases:</h3>
+                <h3>Moves:</h3>
+            </section>
         </div>
     </main>
     

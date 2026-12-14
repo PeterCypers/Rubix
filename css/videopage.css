@@ -4,11 +4,26 @@ body{
 
 #videocontainer {
     border: 2px solid cornflowerblue;
-    border-collapse: collapse;
+    /* border-collapse: collapse; */
     border-radius: 10px;
     background-color: lavender;
     max-width: 800px;
 }
+
+table {
+    border-collapse: collapse;
+}
+table, th, td {
+    border: 1px solid cornflowerblue;
+}
+th, td {
+    padding: 3px;
+}
+
+tr > td:nth-child(1) {
+    text-align: center;
+}
+
 .yellow {
     color: goldenrod;
 }
@@ -46,4 +61,17 @@ iframe {
     iframe {
         width: 80vw;
     }
+}
+.rubixSteps {
+    padding: 15px;
+}
+.rubixSteps h2,
+.rubixSteps h3,
+.rubixSteps p,
+.rubixSteps *{
+    color: cornflowerblue;
+}
+.borderSpan {
+    border: 2px solid cornflowerblue;
+    padding: 3px;
 }
