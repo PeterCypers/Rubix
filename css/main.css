@@ -313,3 +313,7 @@ button#solve {
     border: none;
     color: var(--details-color);
 }
+.miniTableSelected {
+    border: 2px solid var(--details-color);
+    border-radius: 5px;
+}

@@ -104,6 +104,7 @@ export class RubixCube {
 
     ]);
     activeFace = Layers.FRONT;
+    previousFace = Layers.FRONT; // needed to toggle off the mini-table border when selecting another face
 
     constructor(){
 
@@ -304,6 +305,7 @@ export class RubixCube {
 
     // Player Action Functions
     changeFace(newFace) {
+        this.previousFace = this.activeFace; // remember previous face for mini-table borders
         switch (newFace) {
             case "front": this.activeFace = Layers.FRONT;
                 break;

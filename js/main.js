@@ -140,9 +140,15 @@ function bigRubixToHTML(rubix) {
 }
 
 function miniRubixToHTML(rubix) {
+  // selected table-border feature
+  const previousMiniTable = document.getElementById(rubix.previousFace.letter); // remove border from previousFace
+  previousMiniTable.classList.remove("miniTableSelected");
+  const selectedMiniTable = document.getElementById(rubix.activeFace.letter); // add border to selected face
+  selectedMiniTable.classList.add("miniTableSelected");
+  // set all mini-table cell colors based on the rubix
   const colorMap = rubix.getAllColorMap();
   for (const [key, value] of colorMap.entries()) {
-    const cell = document.getElementById(`${key}`);
+    const cell = document.getElementById(key);
     const color = value["hex"];
     cell.style.backgroundColor = color;
   }
