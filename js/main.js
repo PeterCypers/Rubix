@@ -20,7 +20,6 @@ const THEME_ICON_URL = {
 }
 const SHUFFLE_BTN = document.getElementById("shuffleBtn");
 const SOLVE_BTN = document.getElementById("solve"); // onclick = reset the rubix to a solved position & savetostorage
-const ROW_1_LEFT = document.getElementById("row_1_left");
 const ARROW_ID_LIST = ["col_1_down", "col_2_down", "col_3_down", 
                         "col_1_up", "col_2_up", "col_3_up",
                         "row_1_right", "row_2_right", "row_3_right",
@@ -29,6 +28,7 @@ const FRONT_CLOCKWISE_BTN = document.getElementById("clockwise_front");
 const FRONT_ANTI_BTN = document.getElementById("anti_clockwise_front");
 const BACK_CLOCKWISE_BTN = document.getElementById("clockwise_back");
 const BACK_ANTI_BTN = document.getElementById("anti_clockwise_back");
+const UNDO_ARROW_BTN = document.getElementById("undoArrow");
 const HINT_TOGGLE_CB = document.getElementById("hintcb");
 const HINT_SELECT = document.getElementById("hintSelect");
 const SHUFFLE_WARNING = "Shuffle Rubix, are you sure?";
@@ -169,6 +169,16 @@ function miniRubixToHTML(rubix) {
 function rubixToHTML(rubix){
   bigRubixToHTML(rubix);
   miniRubixToHTML(rubix);
+  updateUndoArrowState(rubix);
+}
+
+function updateUndoArrowState(rubix) {
+  const canUndo = rubix.movesList.length > 0;
+  if (canUndo) {
+    UNDO_ARROW_BTN.classList.remove("undoDisabled");
+  } else {
+    UNDO_ARROW_BTN.classList.add("undoDisabled");
+  }
 }
 
 
@@ -255,9 +265,6 @@ function init() {
     toStorage(rubix);
     rubixToHTML(rubix);
   };
-  HINT_TOGGLE_CB.onchange = function (event) {
-    console.log(event.target.checked);
-  }
   // better habbits, suggestion via Claude:
   HINT_TOGGLE_CB.addEventListener("change", (event) => {
     // rubixHintsContainer selectContainer
@@ -270,9 +277,13 @@ function init() {
     }
   });
   HINT_SELECT.addEventListener("change", (event) => {
-    console.log(event.target.value);
     const tipIndex = event.target.value -1;
     document.getElementById("rubixHints").innerHTML = TIP_TEXTS[tipIndex];
+  });
+  UNDO_ARROW_BTN.addEventListener("click", () => {
+    rubix.undo();
+    toStorage(rubix);
+    rubixToHTML(rubix);
   });
 }
 

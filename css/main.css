@@ -173,8 +173,8 @@ td {
     grid-template-areas: 
     ". A ."
     "C B D"
-    ". E ."
-    ". F .";
+    ". E G"
+    ". F H";
 }
 .area-A {
     grid-area: A;
@@ -193,6 +193,29 @@ td {
 }
 .area-F {
     grid-area: F;
+}
+.area-G {
+    grid-area: G;
+    font-weight: bold;
+    margin-right: 10px;
+    align-content: end;
+}
+.area-H {
+    grid-area: H;
+    margin-right: 14px;
+    align-content: center;
+}
+.area-G,
+.area-H {
+    text-align: end;
+    color: var(--details-color);
+}
+#undoArrow {
+    cursor: pointer;
+    font-size: xx-large;
+}
+.undoDisabled {
+    opacity: 30%;
 }
 
 .arrow {

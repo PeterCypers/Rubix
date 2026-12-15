@@ -105,6 +105,51 @@ export class RubixCube {
     ]);
     activeFace = Layers.FRONT;
     previousFace = Layers.FRONT; // needed to toggle off the mini-table border when selecting another face
+    /**
+     * Effectively a STACK [{face.name, rowNr|colNr, action, direction}]
+     * Required for Undo feature => action determines the necesary function-call, direction is the actual direction, undo-funct will swap eg. up=down, left=right,
+     * push: on every action, pop on every undo
+     */
+    movesList = []; // STACK
+    undoing = false; // flag so undoing a move doesn't also add itself to the movelist creating an infinite-undo-loop ... a classic
+
+    addMove(faceName, rowOrColNr, functionName, direction) {
+        this.movesList.push({faceName, rowOrColNr, functionName, direction});
+
+        // after adding new element, cull old elems
+        while (this.movesList.length > 20) {
+            this.movesList.shift();
+        }
+        // console.log(this.movesList); // testing
+    }
+
+    undo() {
+        const initialActiveFace = this.activeFace.name; // Remember
+        const oppositeDirections = new Map([
+            ["up", "down"],
+            ["down", "up"],
+            ["left", "right"],
+            ["right", "left"]
+            // ["clockwise", "anti-clockwise"], => rotations all call either rowColorShift or colColorShift
+        ]);
+        // guard, just in case, undo will only work if the list isn't empty
+        if (this.movesList.length > 0) {
+            this.undoing = true;
+            const { faceName, rowOrColNr, functionName, direction } = this.movesList.pop();
+            const reverseDirection = oppositeDirections.get(direction);
+            // changeFace
+            this.changeFace(faceName);
+            // call function with the opposite direction
+            if (functionName == "colColorShift") {
+                this.colColorShift(rowOrColNr, reverseDirection);
+            } else { // funct: "rowColorShift"
+                this.rowColorShift(rowOrColNr, reverseDirection);
+            }
+            // return to original rubix-layer
+            this.changeFace(initialActiveFace);
+            this.undoing = false;
+        }
+    }
 
     constructor(){
 
@@ -152,6 +197,9 @@ export class RubixCube {
 
     // Color Changing functions
     rowColorShift(rowNr, direction) {
+        if (!this.undoing){
+            this.addMove(this.activeFace.name, rowNr, "rowColorShift", direction); // for UNDO feature
+        }
         // if row1(top) -> also rotate activeFace.up (todo:figure out clock or anti-clockwise)
         // if row3(bottom) -> also rotate activeFace.down (todo:figure out clock or anti-clockwise)
         // ############# Case Edge Rows cause neighbor-layer rotation #############
@@ -207,6 +255,9 @@ export class RubixCube {
 
     // this function could be integrated in rowColorShift -> more DRY, less readable
     colColorShift(colNr, direction) {
+        if (!this.undoing){
+            this.addMove(this.activeFace.name, colNr, "colColorShift", direction); // for UNDO feature
+        }
         // if col1(left) -> also rotate activeFace.Left (todo:figure out clock or anti-clockwise)
         // if col3(right) -> also rotate activeFace.right (todo:figure out clock or anti-clockwise)
         // ############# Case Edge Cols cause neighbor-layer rotation #############
@@ -349,7 +400,6 @@ export class RubixCube {
      * @param {string} rotation clockwise | anti-clockwise
      */
     rotateBack(rotation) {
-        const key = `${rotation}-back`;
         const initialActiveFace = this.activeFace.name; // Remember
         // Important step for rotate back, we are currently at front, so the Mapkey is this.activeFace.back
         const mapKey = this.activeFace.back;
