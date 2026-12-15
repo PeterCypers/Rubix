@@ -75,3 +75,32 @@ iframe {
     border: 2px solid cornflowerblue;
     padding: 3px;
 }
+li {
+    list-style-type: square;
+}
+.moveAccentuation {
+    /* lightskyblue | lightsteelblue */
+    font-size: larger;
+    font-weight: bold;
+    background-color: lightskyblue;
+    border-radius: 5px;
+    padding: 2px;
+    line-height: 2.5rem;
+}
+
+/* bespoke for tip 7 table */
+.moveSevenTable,
+.moveSevenTable th,
+.moveSevenTable td,
+.moveEightTable,
+.moveEightTable th,
+.moveEightTable td {
+    border: 1.5px solid cornflowerblue;
+}
+.moveSevenTable th,
+.moveSevenTable td,
+.moveEightTable th,
+.moveEightTable td {
+    padding: 5px;
+    text-align: center;
+}

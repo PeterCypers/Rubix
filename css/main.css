@@ -276,3 +276,40 @@ button#solve {
 #rubixHints {
     color: var(--details-color);
 }
+/* bespoke for tip 7 table */
+
+.moveSevenTable,
+.moveEightTable {
+    border-collapse: collapse;
+    border-spacing: 0px;
+}
+.moveSevenTable,
+.moveSevenTable th,
+.moveSevenTable td,
+.moveEightTable,
+.moveEightTable th,
+.moveEightTable td {
+    border: 1.5px solid var(--details-color);
+    background-color: var(--small-tile-color);
+}
+.moveSevenTable th,
+.moveSevenTable td,
+.moveEightTable th,
+.moveEightTable td {
+    padding: 5px;
+    text-align: center;
+    width: unset;
+    height: unset;
+}
+/* lower scale to fit 12-length table */
+.moveEightTable{
+    scale: 80%;
+    transform: translateX(-25px);
+}
+#activeFace {
+    /* a Python .title() case solution: https://stackoverflow.com/a/3054478 */
+    text-transform: capitalize;
+    font-weight: bold;
+    border: none;
+    color: var(--details-color);
+}

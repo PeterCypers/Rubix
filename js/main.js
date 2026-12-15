@@ -34,20 +34,21 @@ const HINT_SELECT = document.getElementById("hintSelect");
 const SHUFFLE_WARNING = "Shuffle Rubix, are you sure?";
 const SOLVE_WARNING = "🎉 You found the hidden solution!! 🎉\nSolve Rubix ❓";
 const TIP_TEXTS = [
-  "Daisy -> Yellow with 4 white neighbors (petals)",
-  "T-step, bottom-layer = white",
-  "White corners",
-  `Middle layer, <strong>L</strong><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i> <strong>R</strong><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i>, then return white corner.`,
-  `Yellow cross: <strong>F</strong>(<i class="fa-solid fa-share"></i>) <strong>U</strong>(<i class="fa-solid fa-left-long"></i>) <strong>R</strong>(<i class="fa-solid fa-up-long"></i>) <strong>U'</strong>(<i class="fa-solid fa-right-long"></i>) <strong>R'</strong>(<i class="fa-solid fa-down-long"></i>) <strong>F'</strong>(<i class="fa-solid fa-reply"></i>)`,
-  `Yellow Top & Fun Move (column 3, row 1): <br> <i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i>`,
-  `Top corners: <strong>R' F R' B2 R F' R' B2 R2</strong>`,
-  `TODO`
+  `<strong>The Daisy:</strong> Yellow with 4 white neighbors (petals).`,
+  `<strong>The Easy:</strong> petal-sides seek their center & rotate down to create <strong>White Cross</strong> & <strong>Socks</strong>`,
+  `<strong>The 123-Move:</strong> White on side = 123-move: <strong>L</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i> <strong>R</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i> (find center)<br> White on top = 1223-move: <strong>L</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i><br><strong>R</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i>`,
+  `<strong>The Middle layer:</strong> petal finds center, slap, <strong>L</strong><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i><br> <strong>R</strong><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i>, then return white corners (123-move).`,
+  `<strong>The Yellow cross:</strong><br> <strong>F</strong>(<i class="fa-solid fa-share"></i>) <strong>U</strong>(<i class="fa-solid fa-left-long"></i>) <strong>R</strong>(<i class="fa-solid fa-up-long"></i>) <strong>U'</strong>(<i class="fa-solid fa-right-long"></i>) <strong>R'</strong>(<i class="fa-solid fa-down-long"></i>) <strong>F'</strong>(<i class="fa-solid fa-reply"></i>)`,
+  `<strong>Yellow Top & Fun Move:</strong> (column 3, row 1): <br> <i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i>`,
+  `<strong>Top Corners (R'F):</strong><br> <table class="moveSevenTable"><tr><td><strong>R'</strong></td><td><strong>F</strong></td><td><strong>R'</strong></td><td><strong>B2</strong></td><td><strong>R</strong></td><td><strong>F'</strong></td><td><strong>R'</strong></td><td><strong>B2</strong></td><td><strong>R2</strong></td></tr><tr><td><i class="fa-solid fa-down-long"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-down-long"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-up-long"></i></td><td><i class="fa-solid fa-arrow-rotate-left"></i></td><td><i class="fa-solid fa-down-long"></i></td><td><i class="fa-solid fa-arrow-rotate-left"></i></td><td><i class="fa-solid fa-up-long"></i></td></tr></table>Matching corners on the back.`,
+  `<strong>Top Edges ("FURL"):</strong><br><table class="moveEightTable"><tr><td><strong>F</strong></td><td><strong>F</strong></td><td><strong>U</strong></td><td><strong>R'</strong></td><td><strong>L</strong></td><td><strong>F</strong></td><td><strong>F</strong></td><td><strong>R</strong></td><td><strong>L'</strong></td><td><strong>U</strong></td><td><strong>F</strong></td><td><strong>F</strong></td></tr><tr><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-down-long"></i></td><td><i class="fa-solid fa-down-long"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-up-long"></i></td><td><i class="fa-solid fa-up-long"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td></tr></table>Pristine side on the back.`
 ];
 const MAIN_FACE_EDGECASE_REMAPPINGS = new Map([
   ["left", {0: 6, 1: 3, 2: 0, 3: 7, 4: 4, 5: 1, 6: 8, 7: 5, 8: 2}],
   ["right", {0: 2, 1: 5, 2: 8, 3: 1, 4: 4, 5: 7, 6: 0, 7: 3, 8: 6}],
   ["back", {0: 8, 1: 7, 2: 6, 3: 5, 4: 4, 5: 3, 6: 2, 7: 1, 8: 0}]
 ]);
+const ACTIVE_FACE_DISPLAY = document.getElementById("activeFace");
 // happens once to set the default-rubix to storage
 function initStorage(rubix) {
   toStorage(rubix);
@@ -113,6 +114,8 @@ function setTheme(theme){
 // now handles the 3 edgecases mentioned at rubixToHTML()
 function bigRubixToHTML(rubix) {
   const layer = rubix.activeFace.name; // edgecase: "left"(-90°)|"back"(180°)|"right"(90°)
+  // new feature: Facename is visible in the view:
+  ACTIVE_FACE_DISPLAY.innerText = layer;
   const colorMap = rubix.getCurrentFaceColorMap();
   let cell;
   // console.log(colorMap);

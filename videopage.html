@@ -35,14 +35,24 @@
                 <p>Next we want to move the other white squares to the bottom, but in a very specific way. We're looking for white cells on one of the side-layers that border the top-layer (they'll be in the corners), we're not so interested in white cells in other positions now. So starting with white cells on the side-layers, rotate the top so the white cell's edge-color <strong>finds it's center</strong> <i class="fa-solid fa-right-long"></i> like in step 2, but this time 2 <strong>diagonal</strong> colors are matching. Look at the side with the white cell just around the top left|right corner and do the <strong>123-move</strong> to move the <strong>white corners</strong> to the bottom layer. The side of the cube the white cell is on, that's the hand you have to turn with. R(R U R') or L(L' U' L).</p>
                 <h3>Special cases:</h3>
                 <p>No white pieces on the sides, but on the top layer instead. Position the white cell directly above one of the unsolved bottom layer cells, then do the<strong> 1223 move</strong> instead of the 123 move. With the bottom layer at the bottom, top at the top and the white cell that needs moving on either the bottom left or right corner (whichever hand you want to turn with). R(R U U R') or L(L' U' U' L). This will put the white cell in a position we know how to solve using the 123-move.</p>
-                <h3>Moves: 123-move: <span class="borderSpan">L<i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i></span> <span class="borderSpan">R<i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i></span> 1223-move: <span class="borderSpan">L<i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i></span> <span class="borderSpan">R<i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i></span></h3>
+                <h3>Moves:</h3>
+                <ul>
+                    <li><span class="moveAccentuation">123-move:</span> <span class="borderSpan"><strong>L</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i></span> <span class="borderSpan"><strong>R</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i></span></li>
+                    <li><span class="moveAccentuation">1223-move:</span> <span class="borderSpan"><strong>L</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i></span> <span class="borderSpan"><strong>R</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i></span></li>
+                </ul>
                 <h2>Step 4: The Middle Layer</h2>
                 <h3>Explanation:</h3>
-                <p></p>
+                <p>Look at the cells on the <strong>top layer</strong> in the <strong>4 cardinal directions</strong> (petal locations), we're looking for cells that don't have yellow on them, the <strong>non yellows</strong>. Pick one, rotate the top layer so the <strong>color on the side finds it's center</strong>. After finding it's center, the cell is facing towards you. Now look at the color on the top of the cell and see on which side of the rubix the rest of that color are (left or right), like the 123-move, point to the side with that color and slap that side, so we know the top row is turned in this direction, that's called <strong>the slap</strong> (in this app click the arrow on the side of the slap). Then do the <strong>123-move</strong> on the same side. This will remove one of the white cells from the bottom, but we can <strong>fix the white cell using 123-move from step 3</strong>, remember to first find the <strong>white-adjacent color's center</strong>.</p>
                 <h3>Special cases:</h3>
+                <p>If the middle-row edges aren't in the correct position or if all the top-layer petal-locations have yellow on them <i class="fa-solid fa-right-long"></i> do the 123-move on the column containing the offending middle-row edge. Now the cell is in a petal position where you can perform <strong>the slap</strong> on it.</p> 
                 <h3>Moves:</h3>
+                <ul>
+                    <li><span class="moveAccentuation">The Slap:</span> <span class="borderSpan"><strong>L</strong><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i></span> <span class="borderSpan"><strong>R</strong><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i></span></li>
+                    <li><span class="moveAccentuation">123-move:</span> <span class="borderSpan"><strong>L</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i></span> <span class="borderSpan"><strong>R</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i></span></li>
+                </ul>
                 <h2>Step 5: The FURU'R'F' Move (yellow cross)</h2>
                 <h3>Explanation:</h3>
+                <p>TODO</p>
                 <table>
                     <tr>
                         <th>Abreviation</th>
@@ -97,19 +107,24 @@
                 <h3>Moves:</h3>
                 <h2>Step 6: The Fun Move (top layer)</h2>
                 <h3>Explanation:</h3>
-                <p></p>
+                <p>TODO</p>
                 <h3>Special cases:</h3>
                 <h3>Moves:</h3>
-                <h2>Step 7</h2>
+                <h2>Step 7: The R'F Move (top corners)</h2>
                 <h3>Explanation:</h3>
-                <p></p>
+                <p>TODO</p>
+                <!-- <strong>R' F R' B2 R F' R' B2 R2</strong> -->
                 <h3>Special cases:</h3>
                 <h3>Moves:</h3>
-                <h2>Step 8</h2>
+                <span class="moveAccentuation">The R'F Move</span>
+                <p><table class="moveSevenTable"><tr><td><strong>R'</strong></td><td><strong>F</strong></td><td><strong>R'</strong></td><td><strong>B2</strong></td><td><strong>R</strong></td><td><strong>F'</strong></td><td><strong>R'</strong></td><td><strong>B2</strong></td><td><strong>R2</strong></td></tr><tr><td><i class="fa-solid fa-down-long"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-down-long"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-up-long"></i></td><td><i class="fa-solid fa-arrow-rotate-left"></i></td><td><i class="fa-solid fa-down-long"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-up-long"></i></td></tr></table></p>
+                <h2>Step 8: The "FURL" Move (top edges)</h2>
                 <h3>Explanation:</h3>
-                <p></p>
+                <p>TODO</p>
                 <h3>Special cases:</h3>
                 <h3>Moves:</h3>
+                <span class="moveAccentuation">The "FURL" Move</span>
+                <table class="moveEightTable"><tr><td><strong>F</strong></td><td><strong>F</strong></td><td><strong>U</strong></td><td><strong>R'</strong></td><td><strong>L</strong></td><td><strong>F</strong></td><td><strong>F</strong></td><td><strong>R</strong></td><td><strong>L'</strong></td><td><strong>U</strong></td><td><strong>F</strong></td><td><strong>F</strong></td></tr><tr><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-down-long"></i></td><td><i class="fa-solid fa-down-long"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-up-long"></i></td><td><i class="fa-solid fa-up-long"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td></tr></table>
             </section>
         </div>
     </main>
