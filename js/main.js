@@ -18,6 +18,7 @@ const THEME_ICON_URL = {
   light: "sun-icon.png",
   dark: "moon-icon.png "
 }
+const SHARE_ICON_BTN = document.getElementById("shareIconBtn");
 const SHUFFLE_BTN = document.getElementById("shuffleBtn");
 const SOLVE_BTN = document.getElementById("solve"); // onclick = reset the rubix to a solved position & savetostorage
 const ARROW_ID_LIST = ["col_1_down", "col_2_down", "col_3_down", 
@@ -49,6 +50,12 @@ const MAIN_FACE_EDGECASE_REMAPPINGS = new Map([
   ["back", {0: 8, 1: 7, 2: 6, 3: 5, 4: 4, 5: 3, 6: 2, 7: 1, 8: 0}]
 ]);
 const ACTIVE_FACE_DISPLAY = document.getElementById("activeFace");
+const QR_POPUP_CONTAINER = document.getElementById("qrPopup");
+const CLOSE_QR_POPUP_BTN = document.getElementById("closePopupBtn");
+const COPY_TO_CLIPBOARD_BTN = document.getElementById("copyToClipboardBtn");
+const POPUP_COPIED = document.getElementById("copyConfirm");
+const COPY_TEXT = document.getElementById("copyURL");
+
 // happens once to set the default-rubix to storage
 function initStorage(rubix) {
   toStorage(rubix);
@@ -100,6 +107,8 @@ function setTheme(theme){
     THEME_TOGGLE_BTN.setAttribute("alt", "light-theme-sun");
     THEME_TOGGLE_BTN.classList.add("light");
     THEME_TOGGLE_BTN.classList.remove("dark");
+    SHARE_ICON_BTN.classList.add("light");
+    SHARE_ICON_BTN.classList.remove("dark");
   } else {
     document.getElementsByTagName("body")[0].classList.remove("lightmode");
     document.getElementsByTagName("body")[0].classList.add("darkmode");
@@ -107,6 +116,8 @@ function setTheme(theme){
     THEME_TOGGLE_BTN.setAttribute("alt", "dark-theme-moon");
     THEME_TOGGLE_BTN.classList.add("dark");
     THEME_TOGGLE_BTN.classList.add("light");
+    SHARE_ICON_BTN.classList.add("dark");
+    SHARE_ICON_BTN.classList.remove("light");
   }
   STORAGE.setItem(STORAGE_THEME_KEY, theme);
 }
@@ -284,6 +295,21 @@ function init() {
     rubix.undo();
     toStorage(rubix);
     rubixToHTML(rubix);
+  });
+  SHARE_ICON_BTN.addEventListener("click", () => {
+    QR_POPUP_CONTAINER.classList.remove("hidden");
+  });
+  CLOSE_QR_POPUP_BTN.addEventListener("click", () => {
+    QR_POPUP_CONTAINER.classList.add("hidden");
+  });
+  COPY_TO_CLIPBOARD_BTN.addEventListener("click", () => {
+    POPUP_COPIED.classList.remove("hidden");
+    console.log(`Copied to clipboard: ${COPY_TEXT.value}`);
+    window.navigator.clipboard.writeText(COPY_TEXT.value);
+    // if user feels like spamming the button, it'll show popup again after delay
+    setTimeout(() => {
+      POPUP_COPIED.classList.add("hidden");
+    }, 3000);
   });
 }
 

@@ -15,7 +15,7 @@
     <main>
         <div id="titleContainer">
             <h1 id="title"><span class="yellow">R</span><span class="red">u</span><span class="blue">b</span><span class="orange">i</span><span class="green">x</span></h1>
-            <div id="themeContainer"><img id="themeToggle" src="img/sun-icon.png" alt="light-theme-sun"></div>
+            <div id="themeContainer"><i id="shareIconBtn" class="fa-solid fa-share-nodes"></i><img id="themeToggle" src="img/sun-icon.png" alt="light-theme-sun"></div>
         </div>
         <div id="rubix-main">
             <div id="active-side">
@@ -262,6 +262,25 @@
             <div id="rules-2">
                 <!-- TODO: boostrap accordion -->
             </div>
+        </div>
+        <!-- QR-component -->
+        <div id="qrPopup" class="hidden">
+            <div id="popupInnerContainer">
+                <div id="qrAndCloseBtnContainer">
+                    <i id="closePopupBtn" class="fa-regular fa-circle-xmark"></i>
+                    <div id="qrContainer">
+                        <img src="./img/qrcode_petercypers.github.io.png" alt="">
+                    </div>
+                </div>
+                <div id="textCopyContainer">
+                    <input type="text" name="copyURL" id="copyURL" value="https://petercypers.github.io/Rubix/">
+                    <i id="copyToClipboardBtn" class="fa-solid fa-clipboard"></i>
+                </div>
+                
+            </div>
+        </div>
+        <div id="copyConfirm" class="hidden">
+            Copied
         </div>
     </main>
     <footer>

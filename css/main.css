@@ -23,7 +23,8 @@ body {
     cursor: pointer;
 }
 
-img.dark {
+img.dark,
+i.dark {
     /* suggested by Claude */
     /* turns the black img white for dark-mode */
     filter: invert(1);
@@ -42,9 +43,17 @@ h1#title{
 
 #themeContainer {
     align-content: center;
+    display: grid;
+    grid-template-columns: 50px 50px;
+    align-items: center;
 }
 #themeContainer > img {
     width: 30px;
+}
+#shareIconBtn{
+    font-size: x-large;
+    cursor: pointer;
+    width: 24px;
 }
 
 main {
@@ -339,4 +348,80 @@ button#solve {
 .miniTableSelected {
     border: 2px solid var(--details-color);
     border-radius: 5px;
+}
+
+/* QR-component CSS */
+#qrPopup {
+    border: 2px solid var(--details-color);
+    background-color: var(--large-tile-color);
+    position: fixed;
+    top: 50px;
+    margin: 0 auto;
+    left: 3px;
+    width: 300px;
+}
+#qrPopup {
+    border-radius: 10px;
+}
+#popupInnerContainer input {
+    border: 2px solid var(--details-color);
+    /* border-color: var(--details-color); */
+    border-radius: 10px;
+    outline: 0;
+}
+#textCopyContainer{
+    display: grid;
+    align-items: center;
+    grid-template-columns: 4fr 1fr;
+    padding: 15px;
+    width: 250px;
+    margin: 0 auto;
+}
+#copyToClipboardBtn {
+    margin-left: 10px;
+    font-size: larger;
+    color: var(--details-color);
+    cursor: pointer;
+}
+#closePopupBtn {
+    padding: 5px;
+    color: palevioletred;
+    font-size: x-large;
+    cursor: pointer;
+}
+#qrAndCloseBtnContainer {
+    display: grid;
+    justify-items: end;
+}
+#qrContainer img {
+    width: 100%;
+    border-radius: 50px;
+    padding: 15px;
+    padding-top: 0px;
+}
+#copyToClipboardBtn:active,
+#closePopupBtn:active {
+    opacity: 70%;
+}
+#copyConfirm {
+    border: 2px solid var(--details-color);
+    background-color: var(--large-tile-color);
+    color: var(--details-color);
+    font-weight: bold;
+    border-radius: 10px;
+    padding: 0px 5px;
+    position: fixed;
+    top: -100px;
+    left: 30vw;
+}
+
+#copyConfirm {
+    animation-name: dropdown;
+    animation-duration: 2s;
+}
+@keyframes dropdown {
+    0% {transform: translate(0,0);}
+    50% {transform: translate(0, 110px);}
+    75% {transform: translate(0, 110px);}
+    100% {transform: translate(0, 0px);}
 }
