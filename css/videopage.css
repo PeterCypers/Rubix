@@ -12,6 +12,7 @@ body{
 .rubixStep {
     background-color: lavender;
     color: cornflowerblue;
+    margin-bottom: 5px;
 }
 
 table {
@@ -131,4 +132,28 @@ li {
 .stepArrow {
     font-size: x-large;
     text-align: center;
+}
+
+.hidden {
+    display: none;
+}
+
+.moveGrid {
+    display: grid;
+    grid-template-columns: 200px 200px;
+}
+
+@media screen and (max-width: 420px) {
+    .moveGrid {
+        grid-template-columns: 160px 160px;
+    }
+}
+
+@media screen and (max-width: 380px) {
+    .moveGrid {
+        grid-template-columns: 160px;
+    }
+    .moveGrid div {
+        margin-bottom: 10px;
+    }
 }

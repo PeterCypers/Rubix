@@ -20,14 +20,14 @@
             <iframe width="560" height="315" src="https://www.youtube.com/embed/WyUcsqC3Jg4?si=AYNnbo08zbqUOVgC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
             <section class="rubixSteps">
-                <div class="rubixStep">
+                <div class="rubixStep" id="step_btn_1">
                     <div class="stepTitle">
                         <h2>Step 1: The Daisy</h2>
                         <!-- queryselector - all set down on open, all step-details default: display:none, on-click: arrowup:othersdown:these-details-visible -->
                          <!-- overwrite step_arrow_1 innerHTML with the other icon onclick ->add animation to fa-angle-down & fa-angle-up to-up: 180°, to-down: -180° -->
                         <div id="step_arrow_1" class="stepArrow"><i class="fa-solid fa-angle-down"></i></div>
                     </div>
-                    <div class="stepDetails" id="stepDetails_1">
+                    <div class="stepDetails hidden" id="stepDetails_1">
                         <h3>Explanation:</h3>
                         <p>For every step, we consider yellow to be on top and white to be on the bottom. Have 1 yellow cell in the center, on top, and bring 4 white cells so the yellow cell has white cells in all 4 cardinal directions.</p>
                         <h3>Special cases: /</h3>
@@ -35,12 +35,12 @@
                     </div>
                 </div>
 
-                <div class="rubixStep">
+                <div class="rubixStep" id="step_btn_2">
                     <div class="stepTitle">
                         <h2>Step 2: The Easy (bottom edges)</h2>
                         <div id="step_arrow_2" class="stepArrow"><i class="fa-solid fa-angle-down"></i></div>
                     </div>
-                    <div class="stepDetails" id="stepDetails_2">
+                    <div class="stepDetails hidden" id="stepDetails_2">
                         <h3>Explanation:</h3>
                         <p>The edge-color of every daisy petal searches it's center, example: white + blue petal <i class="fa-solid fa-right-long"></i> rotate the top layer until blue is next to another blue cell. Then rotate the side with the petal and the 2 matching cells down to the bottom layer. Repeat for all petals, and you should end up with a <strong>WHITE CROSS</strong> on the bottom and all sides wearing <strong>socks</strong>.</p>
                         <h3>Special cases: /</h3>
@@ -48,49 +48,49 @@
                     </div>
                 </div>
 
-                <div class="rubixStep">
+                <div class="rubixStep" id="step_btn_3">
                     <div class="stepTitle">
                         <h2>Step 3: The 123 Move (bottom layer)</h2>
                         <div id="step_arrow_3" class="stepArrow"><i class="fa-solid fa-angle-down"></i></div>
                     </div>
-                    <div class="stepDetails" id="stepDetails_3">
+                    <div class="stepDetails hidden" id="stepDetails_3">
                         <h3>Explanation:</h3>
                         <p>Next we want to move the other white squares to the bottom, but in a very specific way. We're looking for white cells on one of the side-layers that border the top-layer (they'll be in the corners), we're not so interested in white cells in other positions now. So starting with white cells on the side-layers, rotate the top so the white cell's edge-color <strong>finds it's center</strong> <i class="fa-solid fa-right-long"></i> like in step 2, but this time 2 <strong>diagonal</strong> colors are matching. Look at the side with the white cell just around the top left|right corner and do the <strong>123-move</strong> to move the <strong>white corners</strong> to the bottom layer. The side of the cube the white cell is on, that's the hand you have to turn with. R(R U R') or L(L' U' L).</p>
                         <h3>Special cases:</h3>
                         <p>No white pieces on the sides, but on the top layer instead. Position the white cell directly above one of the unsolved bottom layer cells, then do the<strong> 1223 move</strong> instead of the 123 move. With the bottom layer at the bottom, top at the top and the white cell that needs moving on either the bottom left or right corner (whichever hand you want to turn with). R(R U U R') or L(L' U' U' L). This will put the white cell in a position we know how to solve using the 123-move.</p>
                         <h3>Moves:</h3>
-                        
-                        <p class="moveName"><span class="moveAccentuation">123-move:</span></p><p class="move"><span class="borderSpan"><strong>L</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i></span> <span class="borderSpan"><strong>R</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i></span></li></p>
-                        <p class="moveName"><span class="moveAccentuation">1223-move:</span></p><p class="move"><span class="borderSpan"><strong>L</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i></span> <span class="borderSpan"><strong>R</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i></span></li></p>
-                        
+                        <div class="moveGrid">
+                            <div><span class="moveAccentuation">123-move:</span><br><span class="borderSpan"><strong>L</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i></span> <span class="borderSpan"><strong>R</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i></span></li></div>
+                            <div><span class="moveAccentuation">1223-move:</span><br><span class="borderSpan"><strong>L</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i></span> <span class="borderSpan"><strong>R</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i></span></li></div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="rubixStep">
+                <div class="rubixStep" id="step_btn_4">
                     <div class="stepTitle">
                         <h2>Step 4: The Middle Layer</h2>
                         <div id="step_arrow_4" class="stepArrow"><i class="fa-solid fa-angle-down"></i></div>
                     </div>
-                    <div class="stepDetails" id="stepDetails_4">
+                    <div class="stepDetails hidden" id="stepDetails_4">
                         <h2>Step 4: The Middle Layer</h2>
                         <h3>Explanation:</h3>
                         <p>Look at the cells on the <strong>top layer</strong> in the <strong>4 cardinal directions</strong> (petal locations), we're looking for cells that don't have yellow on them, the <strong>non yellows</strong>. Pick one, rotate the top layer so the <strong>color on the side finds it's center</strong>. After finding it's center, the cell is facing towards you. Now look at the color on the top of the cell and see on which side of the rubix the rest of that color are (left or right), like the 123-move, point to the side with that color and slap that side, so we know the top row is turned in this direction, that's called <strong>the slap</strong> (in this app click the arrow on the side of the slap). Then do the <strong>123-move</strong> on the same side. This will remove one of the white cells from the bottom, but we can <strong>fix the white cell using 123-move from step 3</strong>, remember to first find the <strong>white-adjacent color's center</strong>.</p>
                         <h3>Special cases:</h3>
                         <p>If the middle-row edges aren't in the correct position or if all the top-layer petal-locations have yellow on them <i class="fa-solid fa-right-long"></i> do the 123-move on the column containing the offending middle-row edge. Now the cell is in a petal position where you can perform <strong>the slap</strong> on it.</p> 
                         <h3>Moves:</h3>
-                        <ul>
-                            <li><span class="moveAccentuation">The Slap:</span><br> <span class="borderSpan"><strong>L</strong><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i></span> <span class="borderSpan"><strong>R</strong><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i></span></li>
-                            <li><span class="moveAccentuation">123-move:</span><br> <span class="borderSpan"><strong>L</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i></span> <span class="borderSpan"><strong>R</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i></span></li>
-                        </ul>
+                        <div class="moveGrid">
+                            <div><span class="moveAccentuation">The Slap:</span><br> <span class="borderSpan"><strong>L</strong><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i></span> <span class="borderSpan"><strong>R</strong><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i></span></li></div>
+                            <div><span class="moveAccentuation">123-move:</span><br> <span class="borderSpan"><strong>L</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i></span> <span class="borderSpan"><strong>R</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i></span></div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="rubixStep">
+                <div class="rubixStep" id="step_btn_5">
                     <div class="stepTitle">
                         <h2>Step 5: The FURU'R'F' Move (yellow cross)</h2>
                         <div id="step_arrow_5" class="stepArrow"><i class="fa-solid fa-angle-down"></i></div>
                     </div>
-                    <div class="stepDetails" id="stepDetails_5">
+                    <div class="stepDetails hidden" id="stepDetails_5">
                         <h3>Explanation:</h3>
                         <p>For this move we want to end with a yellow cross on top. Moves like the fun move, 123 and FURURF don't break the cube's solved parts if performed correctly, but bring the missing pieces in position and <strong>can safely be performed over and over again</strong>. Best case scenario is we're looking to have yellow cells in the <strong>9 o'clock position</strong>, then turn the cube so the yellows are at 9 o'clock and do the FURURF again. If you have a yellow line on the top layer, turn the cube so the line is <strong>horizontal</strong> before doing the FURURF, otherwise any way the cube is facing will do. Do the move until you end up with a yellow cross on top.</p>
                         <table>
@@ -150,12 +150,12 @@
                     </div>
                 </div>
 
-                <div class="rubixStep">
+                <div class="rubixStep" id="step_btn_6">
                     <div class="stepTitle">
                         <h2>Step 6: The Fun Move (top layer)</h2>
                         <div id="step_arrow_6" class="stepArrow"><i class="fa-solid fa-angle-down"></i></div>
                     </div>
-                    <div class="stepDetails" id="stepDetails_6">
+                    <div class="stepDetails hidden" id="stepDetails_6">
                         <h3>Explanation:</h3>
                         <p>The Fun Move is done to fill in the Yellow corners of the top layer, ideally you want to have 1 yellow corner. With <strong>0 or 2 Yellow corners</strong> rotate the cube so the upper left corner of the side-layer you're looking at is one of the yellow cells. With <strong>1 Yellow corner</strong> turn the cube so that corner is in the <strong>bottom left corner</strong> of the top layer. Do the Fun Move over and over and keep turning the cube to face the correct direction.</p>
                         <h3>Special cases: /</h3>
@@ -166,15 +166,14 @@
                     </div>
                 </div>
 
-                <div class="rubixStep">
+                <div class="rubixStep" id="step_btn_7">
                     <div class="stepTitle">
                         <h2>Step 7: The R'F Move (top corners)</h2>
                         <div id="step_arrow_7" class="stepArrow"><i class="fa-solid fa-angle-down"></i></div>
                     </div>
-                    <div class="stepDetails" id="stepDetails_7">
+                    <div class="stepDetails hidden" id="stepDetails_7">
                         <h3>Explanation:</h3>
                         <p>Now the top should be completely Yellow, otherwise go back and do the Fun Move some more. Then look for any matching colors in the top corners on the side layer, <strong>matching corners</strong>. If there are any, face them away from the side you're facing so <strong>keep matching corners on the back</strong>. If none match, work on any of the side faces. Then when you get matching corner-colors keep them on the back of the face you're working on. This step ends when all the top-right and top-left corners of the side-layers the correct color, then move to step 8.</p>
-                        <!-- <strong>R' F R' B2 R F' R' B2 R2</strong> -->
                         <h3>Special cases: /</h3>
                         <h3>Moves:</h3>
                         <span class="moveAccentuation">The R'F Move:</span>
@@ -183,12 +182,12 @@
                     </div>
                 </div>
 
-                <div class="rubixStep">
+                <div class="rubixStep" id="step_btn_8">
                     <div class="stepTitle">
                         <h2>Step 8: The "FURL" Move (top edges)</h2>
                         <div id="step_arrow_8" class="stepArrow"><i class="fa-solid fa-angle-down"></i></div>
                     </div>
-                    <div class="stepDetails" id="stepDetails_8">
+                    <div class="stepDetails hidden" id="stepDetails_8">
                         <h3>Explanation:</h3>
                         <p>Whenever you have a fully solved side, rotate it to the back and perform the FURL move (so have a non-perfect side facing you). If no sides are complete you can perform the move facing any cube-side.</p>
                         <h3>Special cases: Cube Solved !</h3>
@@ -198,12 +197,10 @@
                         <p>Note: in the tips Up rotate is noted as up left (<i class="fa-solid fa-left-long"></i>), you can keep looking at the same layer and just click the left-arrow on row-1.</p>
                     </div>
                 </div>
-
             </section>
         </div>
     </main>
     
-
-    <script type="module" src="js/main.js"></script>
+    <script type="module" src="./js/rubixGuidePage.js"></script>
 </body>
 </html>

@@ -37,10 +37,10 @@ const SOLVE_WARNING = "🎉 You found the hidden solution!! 🎉\nSolve Rubix �
 const TIP_TEXTS = [
   `<strong>The Daisy:</strong> Yellow with 4 white neighbors (petals).`,
   `<strong>The Easy:</strong> petal-sides seek their center & rotate down to create <strong>White Cross</strong> & <strong>Socks</strong>`,
-  `<strong>The 123-Move:</strong> White on side = 123-move: <strong>L</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i> <strong>R</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i> (find center)<br> White on top = 1223-move: <strong>L</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i><br><strong>R</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i>`,
+  `<strong>The 123-Move:</strong> White on side = 123-move: <strong>L</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i> <strong>R</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i> (find center)<br> White on top (above unsolved) = 1223-move: <strong>L</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i> <strong>R</strong><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i>`,
   `<strong>The Middle layer:</strong> petal finds center, slap, <strong>L</strong><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-right-long"></i><i class="fa-solid fa-down-long"></i><br> <strong>R</strong><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i>, then return white corners (123-move).`,
   `<strong>The Yellow cross:</strong><br> <strong>F</strong>(<i class="fa-solid fa-share"></i>) <strong>U</strong>(<i class="fa-solid fa-left-long"></i>) <strong>R</strong>(<i class="fa-solid fa-up-long"></i>) <strong>U'</strong>(<i class="fa-solid fa-right-long"></i>) <strong>R'</strong>(<i class="fa-solid fa-down-long"></i>) <strong>F'</strong>(<i class="fa-solid fa-reply"></i>)<br>(9 o'clock)`,
-  `<strong>Yellow Top & Fun Move:</strong> (column 3, row 1): <br> <i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i><br>1 corner: ↙️, 2+ corners: ⬇️`,
+  `<strong>Yellow Top & Fun Move:</strong> (column 3, row 1): <br> <i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-up-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-left-long"></i><i class="fa-solid fa-down-long"></i><br>1 corner: ↙️(U), 2+ corners: ↖️(F)`,
   `<strong>Top Corners (R'F):</strong><br> <table class="moveSevenTable"><tr><td><strong>R'</strong></td><td><strong>F</strong></td><td><strong>R'</strong></td><td><strong>B2</strong></td><td><strong>R</strong></td><td><strong>F'</strong></td><td><strong>R'</strong></td><td><strong>B2</strong></td><td><strong>R2</strong></td></tr><tr><td><i class="fa-solid fa-down-long"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-down-long"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-up-long"></i></td><td><i class="fa-solid fa-arrow-rotate-left"></i></td><td><i class="fa-solid fa-down-long"></i></td><td><i class="fa-solid fa-arrow-rotate-left"></i></td><td><i class="fa-solid fa-up-long"></i></td></tr></table>Matching corners on the back.`,
   `<strong>Top Edges ("FURL"):</strong><br><table class="moveEightTable"><tr><td><strong>F</strong></td><td><strong>F</strong></td><td><strong>U</strong></td><td><strong>R'</strong></td><td><strong>L</strong></td><td><strong>F</strong></td><td><strong>F</strong></td><td><strong>R</strong></td><td><strong>L'</strong></td><td><strong>U</strong></td><td><strong>F</strong></td><td><strong>F</strong></td></tr><tr><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-left-long"></i></td><td><i class="fa-solid fa-down-long"></i></td><td><i class="fa-solid fa-down-long"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-up-long"></i></td><td><i class="fa-solid fa-up-long"></i></td><td><i class="fa-solid fa-left-long"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td><td><i class="fa-solid fa-arrow-rotate-right"></i></td></tr></table>Pristine side on the back.`
 ];
@@ -150,10 +150,26 @@ function bigRubixToHTML(rubix) {
   }
 }
 
+/**
+ * note on the bad implementation:
+ * Toggling UI-elements based on previousFace - currentFace is a bad implementation,
+ * it caused a glitch where on certain user behavior or edgecases (eg. shuffle, select other face, ... (repeat N*))
+ * multiple (all) mini-table borders could display at the same time, it would be resolved by clicking on one of the
+ * mini-tables with a border and then clicking away removing that border
+ */
 function miniRubixToHTML(rubix) {
   // selected table-border feature
-  const previousMiniTable = document.getElementById(rubix.previousFace.letter); // remove border from previousFace
-  previousMiniTable.classList.remove("miniTableSelected");
+  // bad:
+  // const previousMiniTable = document.getElementById(rubix.previousFace.letter); // remove border from previousFace
+  // previousMiniTable.classList.remove("miniTableSelected");
+
+  // good:
+  // todo: queryselector minitables class foreach-classlist.remove
+  const miniTables = document.getElementsByClassName("mini-table");
+  for (const miniTable of miniTables) {
+    miniTable.classList.remove("miniTableSelected");
+  }
+
   const selectedMiniTable = document.getElementById(rubix.activeFace.letter); // add border to selected face
   selectedMiniTable.classList.add("miniTableSelected");
   // set all mini-table cell colors based on the rubix
@@ -164,6 +180,7 @@ function miniRubixToHTML(rubix) {
     cell.style.backgroundColor = color;
   }
 }
+
 // ###############################################
 // There are 3 edgecases in the player-view
 // issue visualisation: case clicked col-1-left
