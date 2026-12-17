@@ -9,6 +9,10 @@ body{
     background-color: lavender;
     max-width: 800px;
 }
+.rubixStep {
+    background-color: lavender;
+    color: cornflowerblue;
+}
 
 table {
     border-collapse: collapse;
@@ -63,13 +67,7 @@ iframe {
     }
 }
 .rubixSteps {
-    padding: 15px;
-}
-.rubixSteps h2,
-.rubixSteps h3,
-.rubixSteps p,
-.rubixSteps *{
-    color: cornflowerblue;
+    padding: 10px;
 }
 .borderSpan {
     border: 2px solid cornflowerblue;
@@ -86,6 +84,15 @@ li {
     border-radius: 5px;
     padding: 2px;
     line-height: 2.5rem;
+}
+
+.moveName {
+    margin-right: 10px;
+}
+
+.move,
+.moveName {
+    display: inline-block;
 }
 
 /* bespoke for tip 7 table */
@@ -107,4 +114,21 @@ li {
 .moveEightTable{
     scale: 80%;
     transform: translateX(-25px);
+}
+.stepTitle {
+    border: 1px solid cornflowerblue;
+    background-color: rgb(241, 242, 243);
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: auto 50px;
+    align-items: center;
+}
+.stepTitle,
+.stepDetails {
+    padding: 10px;
+}
+
+.stepArrow {
+    font-size: x-large;
+    text-align: center;
 }
